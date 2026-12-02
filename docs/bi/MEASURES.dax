@@ -1,0 +1,128 @@
+// Aurelia sintetica. Diseno no ejecutado en motor DAX. Crear tablas antes de usar.
+DEFINE
+    MEASURE Medidas[_Filtro Producto] = ISFILTERED(DimProducto)
+
+    MEASURE Medidas[_Filtro Pago] = ISFILTERED(FactPago[payment_status])
+
+    MEASURE Medidas[_Filtro Devolucion] = ISFILTERED(FactDevolucion[return_status])
+
+    MEASURE Medidas[_Filtro Reembolso] = ISFILTERED(FactReembolso[refund_status]) || ISFILTERED(FactReembolso[refund_reason])
+
+    MEASURE Medidas[_Contexto Pedido] = NOT([_Filtro Producto] || [_Filtro Pago] || [_Filtro Devolucion] || [_Filtro Reembolso])
+
+    MEASURE Medidas[_Contexto Articulo] = NOT([_Filtro Pago] || [_Filtro Devolucion] || [_Filtro Reembolso])
+
+    MEASURE Medidas[_Contexto Pago] = NOT([_Filtro Producto] || [_Filtro Devolucion] || [_Filtro Reembolso])
+
+    MEASURE Medidas[_Contexto Devolucion] = NOT([_Filtro Pago] || [_Filtro Reembolso])
+
+    MEASURE Medidas[_Contexto Reembolso] = NOT([_Filtro Producto] || [_Filtro Pago] || [_Filtro Devolucion])
+
+    // Cantidad de cabeceras; no cuenta líneas ni eventos.
+    MEASURE Medidas[Pedidos] =
+        IF([_Contexto Pedido], COALESCE(COUNTROWS(FactPedido), 0))
+
+    // Cabeceras cuyo estado del pedido es PAID; no conversión.
+    MEASURE Medidas[Pedidos pagados] =
+        IF([_Contexto Pedido], COALESCE(CALCULATE(COUNTROWS(FactPedido), KEEPFILTERS(DimPedido[order_status] = "PAID")), 0))
+
+    // Importe esperado en pedidos PAID. No ingreso contable ni capturado por producto.
+    MEASURE Medidas[Importe pedidos pagados USD] =
+        IF([_Contexto Pedido], DIVIDE(COALESCE(CALCULATE(SUM(FactPedido[expected_item_cents]), KEEPFILTERS(DimPedido[order_status] = "PAID")), 0), 100))
+
+    // Media de importes esperados en las cabeceras filtradas; ALL por defecto. PAID filtrado: 61.333333… USD.
+    MEASURE Medidas[Importe medio esperado USD] =
+        IF([_Contexto Pedido], DIVIDE(AVERAGE(FactPedido[expected_item_cents]), 100))
+
+    // Mediana del esperado; PAID filtrado: 40 USD. No mediana del cobro neto.
+    MEASURE Medidas[Mediana importe esperado USD] =
+        IF([_Contexto Pedido], DIVIDE(MEDIAN(FactPedido[expected_item_cents]), 100))
+
+    // Mínimo esperado; sin filas debe ser BLANK.
+    MEASURE Medidas[Min importe esperado USD] =
+        IF([_Contexto Pedido], DIVIDE(MIN(FactPedido[expected_item_cents]), 100))
+
+    // Máximo esperado; PAID filtrado: 155 USD; sin filas BLANK.
+    MEASURE Medidas[Max importe esperado USD] =
+        IF([_Contexto Pedido], DIVIDE(MAX(FactPedido[expected_item_cents]), 100))
+
+    // Unidades en todos los estados, incluidas OPEN/CANCELLED; no demanda real ni unidades netas.
+    MEASURE Medidas[Unidades pedidas] =
+        IF([_Contexto Articulo], COALESCE(SUM(FactArticulo[quantity]), 0))
+
+    // Unidades de líneas en pedidos PAID, antes de devoluciones.
+    MEASURE Medidas[Unidades pagadas] =
+        IF([_Contexto Articulo], COALESCE(CALCULATE(SUM(FactArticulo[quantity]), KEEPFILTERS(DimPedido[order_status] = "PAID")), 0))
+
+    // Importe de líneas PAID; desglose por producto permitido. No asigna pagos/reembolsos al producto.
+    MEASURE Medidas[Importe articulos pagados USD] =
+        IF([_Contexto Articulo], DIVIDE(COALESCE(CALCULATE(SUM(FactArticulo[line_amount_cents]), KEEPFILTERS(DimPedido[order_status] = "PAID")), 0), 100))
+
+    // Pedidos que contienen líneas bajo el filtro de producto. No aditivo entre productos.
+    MEASURE Medidas[Pedidos con articulos] =
+        IF([_Contexto Articulo], COALESCE(DISTINCTCOUNT(FactArticulo[order_id]), 0))
+
+    // Solo capturas contractuales; el campo ya aporta cero para FAILED. Fecha siempre del pedido.
+    MEASURE Medidas[Pagos capturados USD] =
+        IF([_Contexto Pago], DIVIDE(COALESCE(SUM(FactPago[original_captured_cents]), 0), 100))
+
+    // Solo COMPLETED; posted ya aporta cero para REQUESTED/FAILED. Sin reparto por producto.
+    MEASURE Medidas[Reembolsos completados USD] =
+        IF([_Contexto Reembolso], DIVIDE(COALESCE(SUM(FactReembolso[posted_refund_cents]), 0), 100))
+
+    // Diferencia de agregados para la misma cohorte de pedidos. No beneficio ni ingreso contable.
+    MEASURE Medidas[Saldo neto capturado USD] =
+        IF([_Contexto Pedido], [Pagos capturados USD] - [Reembolsos completados USD])
+
+    // Eventos físicos; desglosar por return_status. No pedidos distintos.
+    MEASURE Medidas[Devoluciones eventos] =
+        IF([_Contexto Devolucion], COALESCE(COUNTROWS(FactDevolucion), 0))
+
+    // Cantidad nominal de eventos de cualquier estado; no equivale a unidades recibidas.
+    MEASURE Medidas[Unidades por evento devolucion] =
+        IF([_Contexto Devolucion], COALESCE(SUM(FactDevolucion[event_quantity]), 0))
+
+    // Solo unidades RECEIVED; los otros estados aportan cero. Producto se obtiene de la línea original.
+    MEASURE Medidas[Unidades devueltas recibidas] =
+        IF([_Contexto Devolucion], COALESCE(SUM(FactDevolucion[received_units]), 0))
+
+    // Unidades solicitadas aún pendientes, sin sumarlas a recibidas.
+    MEASURE Medidas[Unidades devolucion pendientes] =
+        IF([_Contexto Devolucion], COALESCE(CALCULATE(SUM(FactDevolucion[event_quantity]), KEEPFILTERS(FactDevolucion[return_status] = "REQUESTED")), 0))
+
+    // Eventos financieros de cualquier estado; no pedidos distintos.
+    MEASURE Medidas[Reembolsos eventos] =
+        IF([_Contexto Reembolso], COALESCE(COUNTROWS(FactReembolso), 0))
+
+    // REQUESTED + COMPLETED; no sumarlo otra vez al completado ni restarlo para calcular neto capturado.
+    MEASURE Medidas[Reembolsos comprometidos USD] =
+        IF([_Contexto Reembolso], DIVIDE(COALESCE(SUM(FactReembolso[committed_refund_cents]), 0), 100))
+
+    // Importe pendiente que reserva capacidad; no dinero completado.
+    MEASURE Medidas[Reembolsos pendientes USD] =
+        IF([_Contexto Reembolso], DIVIDE(COALESCE(CALCULATE(SUM(FactReembolso[recorded_amount_cents]), KEEPFILTERS(FactReembolso[refund_status] = "REQUESTED")), 0), 100))
+
+EVALUATE
+ROW(
+    "Pedidos", [Pedidos],
+    "Pedidos pagados", [Pedidos pagados],
+    "Importe pedidos pagados USD", [Importe pedidos pagados USD],
+    "Importe medio esperado USD", [Importe medio esperado USD],
+    "Mediana importe esperado USD", [Mediana importe esperado USD],
+    "Min importe esperado USD", [Min importe esperado USD],
+    "Max importe esperado USD", [Max importe esperado USD],
+    "Unidades pedidas", [Unidades pedidas],
+    "Unidades pagadas", [Unidades pagadas],
+    "Importe articulos pagados USD", [Importe articulos pagados USD],
+    "Pedidos con articulos", [Pedidos con articulos],
+    "Pagos capturados USD", [Pagos capturados USD],
+    "Reembolsos completados USD", [Reembolsos completados USD],
+    "Saldo neto capturado USD", [Saldo neto capturado USD],
+    "Devoluciones eventos", [Devoluciones eventos],
+    "Unidades por evento devolucion", [Unidades por evento devolucion],
+    "Unidades devueltas recibidas", [Unidades devueltas recibidas],
+    "Unidades devolucion pendientes", [Unidades devolucion pendientes],
+    "Reembolsos eventos", [Reembolsos eventos],
+    "Reembolsos comprometidos USD", [Reembolsos comprometidos USD],
+    "Reembolsos pendientes USD", [Reembolsos pendientes USD]
+)

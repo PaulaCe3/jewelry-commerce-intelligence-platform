@@ -85,3 +85,13 @@ Implementación aditiva autorizada sobre v2 sin modificar contratos, código o p
 ## 2026-10-21 — EDA sintético independiente
 
 Autorizado análisis descriptivo desde seis exportaciones existentes, sin nuevas funcionalidades DE ni alterar código histórico. Biblioteca estándar, tablas CSV/JSON y gráficos SVG estáticos en data/aurelia/eda excluido. Granos separados y comprobación con vistas SQLite read-only; sin joins de hechos ni distribución de reembolsos a productos. Se documentan fórmulas, poblaciones ALL/PAID y limitaciones sintéticas. [EDA](AURELIA_EDA.md). Ocho pruebas ejecutadas con integración local requerida, sin skips; resultados locales para aprobación, sin commit/push.
+
+## 2026-12-02 — Aceptación EDA y diseño semántico BI
+
+Se formaliza por instrucción de la propietaria la aceptación del EDA sintético publicado en 5f5023e, usando ocho pruebas históricas y resultados existentes; sin reejecución del pipeline ni modificación del entregable DE aprobado. [Acta](EDA_ACCEPTANCE.md). Cierre EDA no significa aceptación de un modelo Power BI todavía no implementado.
+
+Diseño: DimPedido compartida y FactPedido separada, cuatro hechos de detalle, DimProducto y calendario por fecha del pedido. Relaciones activas simples; sin joins ni filtros bidireccionales entre detalles. DimProducto se proyecta solo del código, no se reutiliza el agregado analytics_products como dimensión. Devolución→producto por lookup único de línea, sin atribuir reembolsos a productos. Guardas DAX devuelven BLANK ante contextos incompatibles; KEEPFILTERS conserva selección de estados. No introducir calendarios de evento hasta requerimiento y validación propios.
+
+Alternativas descartadas: relacionar hechos de detalle, propagar producto a pagos mediante pedidos, sumar todo recorded_amount, ignorar filtros incompatibles devolviendo un total o reutilizar una fecha de pedido como captura financiera. Consecuencia: medidas financieras no admiten filtro producto; agregaciones de productos quedan físicas o de importe de línea. [Modelo](BI_SEMANTIC_MODEL.md), [catálogo](BI_MEASURES.md), [validación](BI_VALIDATION.md), [implementación](BI_IMPLEMENTATION.md).
+
+Se ejecutó únicamente un contraste acotado de seis exportaciones/EDA y ocho consultas read-only SQLite. Código M y DAX especificados, no ejecutados; aceptación BI pendiente de Desktop. Sin modificar DE/EDA, datos o PDF corporativo, instalar dependencias, commit o push.

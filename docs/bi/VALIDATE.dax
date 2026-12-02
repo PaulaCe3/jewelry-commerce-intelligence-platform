@@ -1,0 +1,90 @@
+// Ejecutar solo DESPUES de persistir las medidas en el modelo.
+// Estas consultas NO se ejecutaron en Power BI al redactar la especificacion.
+EVALUATE
+ROW(
+    "Pedidos", [Pedidos],
+    "PAID", [Pedidos pagados],
+    "Unidades", [Unidades pedidas],
+    "UnidadesPAID", [Unidades pagadas],
+    "ImportePAID", [Importe pedidos pagados USD],
+    "Capturado", [Pagos capturados USD],
+    "Reembolsado", [Reembolsos completados USD],
+    "Neto", [Saldo neto capturado USD],
+    "Recibidas", [Unidades devueltas recibidas],
+    "Media", [Importe medio esperado USD],
+    "Mediana", [Mediana importe esperado USD]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    DimPedido[order_status],
+    "Pedidos", [Pedidos],
+    "PAID", [Pedidos pagados],
+    "ImportePAID", [Importe pedidos pagados USD],
+    "Capturado", [Pagos capturados USD],
+    "Reembolsado", [Reembolsos completados USD],
+    "Neto", [Saldo neto capturado USD]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    DimProducto[product_code],
+    "Unidades", [Unidades pedidas],
+    "UnidadesPAID", [Unidades pagadas],
+    "ImporteArticulosPAID", [Importe articulos pagados USD],
+    "PedidosConArticulos", [Pedidos con articulos],
+    "Recibidas", [Unidades devueltas recibidas],
+    "CabecerasDebenSerBlank", [Pedidos],
+    "CapturadoDebeSerBlank", [Pagos capturados USD],
+    "NetoDebeSerBlank", [Saldo neto capturado USD]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    FactDevolucion[return_status],
+    "Eventos", [Devoluciones eventos],
+    "CantidadNominal", [Unidades por evento devolucion],
+    "Recibidas", [Unidades devueltas recibidas],
+    "Pendientes", [Unidades devolucion pendientes],
+    "NetoDebeSerBlank", [Saldo neto capturado USD]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    FactReembolso[refund_status],
+    "Eventos", [Reembolsos eventos],
+    "CompletadoUSD", [Reembolsos completados USD],
+    "ComprometidoUSD", [Reembolsos comprometidos USD],
+    "PendienteUSD", [Reembolsos pendientes USD],
+    "CapturadoDebeSerBlank", [Pagos capturados USD],
+    "NetoDebeSerBlank", [Saldo neto capturado USD]
+)
+
+EVALUATE
+SUMMARIZECOLUMNS(
+    FactPago[payment_status],
+    "CapturadoUSD", [Pagos capturados USD],
+    "ReembolsadoDebeSerBlank", [Reembolsos completados USD],
+    "NetoDebeSerBlank", [Saldo neto capturado USD]
+)
+
+EVALUATE
+CALCULATETABLE(
+    ROW("Pedidos", [Pedidos], "Capturado", [Pagos capturados USD],
+        "Reembolsado", [Reembolsos completados USD], "Neto", [Saldo neto capturado USD]),
+    DATESBETWEEN(DimFechaPedido[Date], DATE(2025,1,1), DATE(2025,1,15))
+)
+
+EVALUATE
+CALCULATETABLE(
+    ROW("Pedidos", [Pedidos], "Capturado", [Pagos capturados USD],
+        "Reembolsado", [Reembolsos completados USD], "Neto", [Saldo neto capturado USD]),
+    DATESBETWEEN(DimFechaPedido[Date], DATE(2025,1,16), DATE(2025,1,30))
+)
+
+EVALUATE
+CALCULATETABLE(
+    ROW("Pedidos", [Pedidos], "Capturado", [Pagos capturados USD],
+        "Neto", [Saldo neto capturado USD], "MediaDebeSerBlank", [Importe medio esperado USD]),
+    TREATAS({DATE(2025,2,1)}, DimFechaPedido[Date])
+)

@@ -1,5 +1,7 @@
 # EDA v1 — Aurelia Jewelry, exclusivamente sintético
 
+**CERRADO Y ACEPTADO el 2026-12-02**, dentro del alcance descriptivo probado. [Acta de aceptación](EDA_ACCEPTANCE.md). Implementación publicada en el commit `5f5023e`; las verificaciones de octubre citadas abajo son evidencia histórica, no nuevas ejecuciones de pruebas en diciembre. [Continuidad: modelo semántico BI](BI_SEMANTIC_MODEL.md).
+
 Data Engineering v1 fue aceptado: [acta](DE_ACCEPTANCE.md). Este análisis es independiente y no modifica Warehouse, contratos, generadores ni pruebas históricas. No usa REES46, Olist ni JSONL de generación: calcula desde las seis exportaciones y contrasta con SQLite read-only.
 
 ## Reproducción
@@ -70,4 +72,4 @@ No relacionar hechos de detalle directamente ni usar G como dimensión. El filtr
 
 ## Límites
 
-Muestra pequeña y construida, con casos deliberados; sin representatividad poblacional, causalidad ni significación comercial. Sin análisis predictivo. EDA carga en memoria seis CSV y resultados SQLite; adecuado al paquete actual, no benchmark de escala. El contrato de entrada es el consumo v1 existente: no amplía Data Engineering. Hashes verifican estabilidad durante el análisis, no origen externo. Data Engineering v1 continúa cerrado y aceptado; este EDA queda local para aprobación, sin commit/push ni publicación de resultados generados.
+Muestra pequeña y construida, con casos deliberados; sin representatividad poblacional, causalidad ni significación comercial. Sin análisis predictivo. EDA carga en memoria seis CSV y resultados SQLite; adecuado al paquete actual, no benchmark de escala. El contrato de entrada es el consumo v1 existente: no amplía Data Engineering. Hashes verifican estabilidad durante el análisis, no origen externo. Data Engineering v1 continúa cerrado y aceptado; el EDA v1 también queda aceptado según su acta. El código EDA está registrado en 5f5023e; esta actualización documental formaliza la aceptación sin publicar resultados generados.

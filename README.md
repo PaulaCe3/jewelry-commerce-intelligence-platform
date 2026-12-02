@@ -119,3 +119,9 @@ python -B tests/run_aurelia_pipeline_suite.py
 ```
 
 Sin datasets privados ni dependencias adicionales. Repetición idéntica: unchanged; otro contenido exige destino nuevo. Artefactos excluidos de Git. No hay dashboards ni importación Power BI ejecutada. Data Engineering sigue abierto.
+
+## Continuidad analítica — 2026-12-02
+
+EDA v1 cerrado y aceptado dentro del alcance sintético probado: [acta](docs/EDA_ACCEPTANCE.md). Preparado el [modelo semántico Power BI](docs/BI_SEMANTIC_MODEL.md), con diagrama, tablas, relaciones y matriz de filtros; [catálogo DAX](docs/BI_MEASURES.md), [validación](docs/BI_VALIDATION.md) y [guía Desktop](docs/BI_IMPLEMENTATION.md).
+
+El diseño BI aún no fue implementado ni sus expresiones ejecutadas en Power BI. No hay dashboard definitivo ni ML. El cierre DE v1 y el entregable corporativo aprobado permanecen intactos. La especificación BI se versiona para implementación y validación posteriores.

@@ -1,6 +1,28 @@
 # Estado del Proyecto 01
 
+## Estado vigente — 2026-12-02 · EDA cerrado, modelo BI preparado
+
+**EDA v1 CERRADO Y ACEPTADO** por instrucción de la propietaria, sobre ocho pruebas históricas aprobadas y resultados conciliados; código publicado en 5f5023e. [Acta](EDA_ACCEPTANCE.md). Data Engineering v1 conserva su aceptación. La estética del entregable corporativo fue aprobada por la propietaria; no se modificó ese entregable en esta etapa.
+
+Preparados [modelo semántico](BI_SEMANTIC_MODEL.md) con diagrama/diccionario/matriz de filtros, [21 medidas DAX públicas](BI_MEASURES.md) y nueve auxiliares, [plan de validación](BI_VALIDATION.md), scripts de referencia SQL/DAX y [guía Desktop](BI_IMPLEMENTATION.md). Ocho tablas de datos y un contenedor de medidas, ocho relaciones activas simples. Calendario por fecha de pedido; producto filtra artículos y devoluciones físicas, nunca reembolsos financieros.
+
+Contraste ejecutado de solo lectura: seis hashes CSV coinciden con EDA, claves/referencias válidas y ocho consultas SQLite agregadas aprobadas; hash SQLite igual al EDA y estable antes/después. Comando: python -B docs/bi/check_reference.py; salida BI_REFERENCE_PASS y DAX_NOT_EXECUTED POWER_QUERY_NOT_EXECUTED DESKTOP_ACCEPTANCE_PENDING. No se reejecutaron las ocho pruebas EDA ni el pipeline. Los resultados esperados DAX no se presentan como ejecución en Power BI.
+
+Verificación documental ejecutada: enlaces internos resuelven, 30 definiciones DAX únicas (21 públicas/9 auxiliares), balance léxico correcto sin afirmar compilación, git diff --check sin errores. Los 28 archivos históricos src/tests/tools coinciden con HEAD y los hashes de ambos PDF corporativos coinciden con sus QA previos. Sin cambios al entregable aprobado.
+
+**BI diseñado, todavía no implementado ni aceptado.** Próximo paso: crear un PBIX nuevo privado siguiendo la guía, ejecutar preparación M, relaciones y V01–V16 del plan, registrar resultados reales y revisar antes de diseñar el dashboard definitivo. No hay dashboard nuevo, ML, cambios DE, datos ni instalaciones. Se versiona la especificación BI; la implementación sigue pendiente. Los apartados siguientes conservan antecedentes; sus estados pendientes anteriores no sustituyen esta actualización.
+
+## Entregable editorial actualizado — 2026-12-02
+
+Preparada edición 02.12.2026 de ENTREGABLES/PLATHEL_Aurelia_DE_v1/edicion_2026-12-02/PLATHEL_Aurelia_Data_Engineering_v1.pdf, preservando la edición anterior. Diez páginas A4 con wordmarks originales cotejados con el Manual Maestro, Inter/Space Grotesk incrustadas, diagrama vectorial y navegación. Fuente editable Python/JSON en ZIP, instrucciones, referencias y registro de QA. No DOCX.
+
+Control ejecutado: apertura con pypdf/pdfplumber, renderizado Poppler a 110 dpi e inspección visual de diez páginas; 247 bloques sin solapamientos y 10.593 caracteres visibles dentro de límites. PDF reproducible byte a byte en el entorno actual; 28 archivos históricos src/tests/tools idénticos a HEAD. No nuevas ejecuciones de pipeline o suites de datos. Se mantiene el alcance de aceptación DE v1 y Power BI, los límites REES46 y la separación de 65 pruebas Aurelia/66 regresiones históricas. No se atribuyen transacciones sintéticas a un negocio real. Pendiente revisión editorial del usuario. Sin instalaciones, cambios a código/datos, commit o push.
+
 ## Estado vigente — 2026-10-21
+
+### Entrega editorial de Data Engineering v1 — 2026-10-23
+
+Creado ENTREGABLES/PLATHEL_Aurelia_DE_v1/PLATHEL_Aurelia_Data_Engineering_v1.pdf: diez páginas A4, diseño propio según Manual Maestro de Identidad PLATHEL, wordmarks vectoriales oficiales y Space Grotesk/Inter incrustadas. Fuente editable Python/JSON, referencias y QA incluidos. Diez páginas renderizadas e inspeccionadas, 247 bloques sin solapamientos detectados; PDF abierto y reproducción byte a byte verificada. Evidencia histórica diferenciada: 65 pruebas Aurelia + 66 regresiones REES46; no se reejecutó pipeline ni suites. Se conserva la limitación del hash REES46 y alcance de aceptación Power BI. Sin cambios a código/datos, instalaciones, commit o push. Material local para revisión; compartir el PDF, no los recursos internos.
 
 ### Data Analytics — EDA local para aprobación
 
