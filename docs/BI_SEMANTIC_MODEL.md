@@ -1,6 +1,6 @@
 # Modelo semántico BI v1 — Aurelia Jewelry
 
-Estado al 2026-12-02: **DISEÑADO; pendiente implementación y validación en Power BI Desktop**. Exclusivamente sintético. EDA [aceptado](EDA_ACCEPTANCE.md); Data Engineering v1 y entregable corporativo aprobados permanecen intactos.
+Estado al 2026-12-02: **IMPLEMENTADO y procesado mediante TOM en motor local Power BI; 16 contrastes DAX correctos. Aceptación Desktop final pendiente de V14/V16.** [Evidencia y alcance real](BI_RUNTIME_VALIDATION.md). Exclusivamente sintético. EDA [aceptado](EDA_ACCEPTANCE.md); Data Engineering v1 y entregable corporativo aprobados permanecen intactos.
 
 ## Decisión de diseño
 
@@ -98,4 +98,4 @@ Estado de pedido PAID se aplica con KEEPFILTERS: si el usuario selecciona OPEN, 
 
 Diseño fundamentado en la separación hechos/dimensiones y direcciones de filtro de [Microsoft: esquema estrella](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema). Calendario explícito y rango completo: [guía de tablas de fechas](https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables). Son referencias de técnica Power BI, no evidencia comercial ni certificación del modelo propuesto.
 
-Siguiente: [medidas](BI_MEASURES.md), [validación](BI_VALIDATION.md) y [pasos Desktop](BI_IMPLEMENTATION.md). No PBIX, dashboard o modelo DAX ejecutado en esta entrega.
+Siguiente: [medidas](BI_MEASURES.md), [validación](BI_VALIDATION.md) y [pasos Desktop](BI_IMPLEMENTATION.md). PBIP/TMDL generado y modelo DAX ejecutado en el motor. Sin dashboard ni guardado/reapertura Desktop certificados; completar [cierre manual](BI_AUTOMATION.md).

@@ -1,6 +1,6 @@
 # Implementación en Power BI Desktop — modelo semántico v1
 
-Guía preparada el 2026-12-02; **todavía no ejecutada en Desktop**. No crear dashboard. Trabajar en un PBIX nuevo, sin sobrescribir la validación preliminar existente. [Modelo](BI_SEMANTIC_MODEL.md), [medidas](BI_MEASURES.md) y [validación](BI_VALIDATION.md).
+**Vía automatizada implementada el 2026-12-02:** [generación PBIP/TMDL, ejecución TOM/ADOMD y cierre manual](BI_AUTOMATION.md). [Resultados reales](BI_RUNTIME_VALIDATION.md): 16 contrastes DAX correctos, con V14/V16 parciales. Los pasos siguientes se conservan como alternativa manual y referencia del diseño; no es necesario introducir individualmente sus consultas y medidas. No crear dashboard. Trabajar en un PBIX nuevo, sin sobrescribir la validación preliminar existente. [Modelo](BI_SEMANTIC_MODEL.md), [medidas](BI_MEASURES.md) y [validación](BI_VALIDATION.md).
 
 ## 1. Preparar una copia de trabajo BI
 
@@ -169,4 +169,4 @@ Guardar el PBIX nuevo bajo data/aurelia/bi/ y confirmar exclusión antes de comp
 
 ## Referencias de implementación
 
-[Microsoft: consultas DAX y persistencia de medidas](https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view), [calendario](https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables), [esquema estrella y roles](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema). Guía consultada al 2026-12-02; interfaces pueden variar. Código M y DAX de esta entrega sigue pendiente de ejecución real en Desktop.
+[Microsoft: consultas DAX y persistencia de medidas](https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view), [calendario](https://learn.microsoft.com/en-us/power-bi/guidance/model-date-tables), [esquema estrella y roles](https://learn.microsoft.com/en-us/power-bi/guidance/star-schema). Guía consultada al 2026-12-02; interfaces pueden variar. Código M y DAX ya procesado en el motor local mediante la vía automatizada. Los bloques manuales de esta guía no se introdujeron por UI; falta certificar interacción y guardado/reapertura Desktop. En la implementación TOM los timestamps se convierten a UTC y se retira la zona para almacenarlos como dateTime, sin desplazar a hora local.

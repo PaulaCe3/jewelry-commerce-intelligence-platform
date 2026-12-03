@@ -124,4 +124,4 @@ Sin datasets privados ni dependencias adicionales. Repetición idéntica: unchan
 
 EDA v1 cerrado y aceptado dentro del alcance sintético probado: [acta](docs/EDA_ACCEPTANCE.md). Preparado el [modelo semántico Power BI](docs/BI_SEMANTIC_MODEL.md), con diagrama, tablas, relaciones y matriz de filtros; [catálogo DAX](docs/BI_MEASURES.md), [validación](docs/BI_VALIDATION.md) y [guía Desktop](docs/BI_IMPLEMENTATION.md).
 
-El diseño BI aún no fue implementado ni sus expresiones ejecutadas en Power BI. No hay dashboard definitivo ni ML. El cierre DE v1 y el entregable corporativo aprobado permanecen intactos. La especificación BI se versiona para implementación y validación posteriores.
+Modelo BI implementado y ejecutado en motor local mediante TOM/ADOMD: [evidencia de 16 contrastes DAX](docs/BI_RUNTIME_VALIDATION.md) y [automatización](docs/BI_AUTOMATION.md). V14/V16 siguen parciales hasta interacción y guardar/reabrir Desktop. No hay dashboard definitivo ni ML. El cierre DE v1 y el entregable corporativo aprobado permanecen intactos. La especificación BI se versiona para implementación y validación posteriores.

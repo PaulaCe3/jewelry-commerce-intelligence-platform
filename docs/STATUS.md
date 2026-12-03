@@ -1,16 +1,22 @@
 # Estado del Proyecto 01
 
-## Estado vigente — 2026-12-02 · EDA cerrado, modelo BI preparado
+## Estado vigente ? 2026-12-03 ? PBIP recuperado y motor revalidado
 
-**EDA v1 CERRADO Y ACEPTADO** por instrucción de la propietaria, sobre ocho pruebas históricas aprobadas y resultados conciliados; código publicado en 5f5023e. [Acta](EDA_ACCEPTANCE.md). Data Engineering v1 conserva su aceptación. La estética del entregable corporativo fue aprobada por la propietaria; no se modificó ese entregable en esta etapa.
+Se corrigi? la omisi?n de version.json en el proyecto privado y el generador. La usuaria abri? el PBIP reparado y actualiz? fuentes desde Desktop. Nueva ejecuci?n del validador: metadata_pass=true, 16/16 contrastes DAX coincidentes. V14 (interacci?n real) y V16 (ciclo completo de guardado/reapertura/refresco) siguen pendientes. Se versionan scripts y documentaci?n; no se publican PBIP, cach?s, datos ni recursos editoriales. [Evidencia](BI_RUNTIME_VALIDATION.md).
 
-Preparados [modelo semántico](BI_SEMANTIC_MODEL.md) con diagrama/diccionario/matriz de filtros, [21 medidas DAX públicas](BI_MEASURES.md) y nueve auxiliares, [plan de validación](BI_VALIDATION.md), scripts de referencia SQL/DAX y [guía Desktop](BI_IMPLEMENTATION.md). Ocho tablas de datos y un contenedor de medidas, ocho relaciones activas simples. Calendario por fecha de pedido; producto filtra artículos y devoluciones físicas, nunca reembolsos financieros.
+## Estado vigente — 2026-12-02 · BI implementado, motor validado
 
-Contraste ejecutado de solo lectura: seis hashes CSV coinciden con EDA, claves/referencias válidas y ocho consultas SQLite agregadas aprobadas; hash SQLite igual al EDA y estable antes/después. Comando: python -B docs/bi/check_reference.py; salida BI_REFERENCE_PASS y DAX_NOT_EXECUTED POWER_QUERY_NOT_EXECUTED DESKTOP_ACCEPTANCE_PENDING. No se reejecutaron las ocho pruebas EDA ni el pipeline. Los resultados esperados DAX no se presentan como ejecución en Power BI.
+Data Engineering v1 y EDA v1 conservan su aceptación; entregable corporativo aprobado sin modificaciones. Modelo semántico implementado en proyecto privado data/aurelia/bi/Aurelia_semantic_v1/Aurelia.pbip mediante generador Python y TOM/TMDL Microsoft instalado con Power BI 2.160.1151.0. Cinco hechos, tres dimensiones, contenedor de medidas, seis staging M, ocho relaciones activas simples; 21 medidas públicas y nueve auxiliares con formato, descripción y visibilidad.
 
-Verificación documental ejecutada: enlaces internos resuelven, 30 definiciones DAX únicas (21 públicas/9 auxiliares), balance léxico correcto sin afirmar compilación, git diff --check sin errores. Los 28 archivos históricos src/tests/tools coinciden con HEAD y los hashes de ambos PDF corporativos coinciden con sus QA previos. Sin cambios al entregable aprobado.
+**Ejecución real:** TOM guardó metadatos en una sesión NUEVA inicialmente vacía y completó refresco Full. Nueve particiones Ready; conteos DAX 30/30/70/35/5/7/3/365/1; calendario Time/clave Date comprobados. ADOMD evaluó las 21 medidas globales y 16 contextos coincidentes con lo esperado, incluyendo BLANK incompatibles. [Informe real](BI_RUNTIME_VALIDATION.md), [automatización y cierre manual](BI_AUTOMATION.md).
 
-**BI diseñado, todavía no implementado ni aceptado.** Próximo paso: crear un PBIX nuevo privado siguiendo la guía, ejecutar preparación M, relaciones y V01–V16 del plan, registrar resultados reales y revisar antes de diseñar el dashboard definitivo. No hay dashboard nuevo, ML, cambios DE, datos ni instalaciones. Se versiona la especificación BI; la implementación sigue pendiente. Los apartados siguientes conservan antecedentes; sus estados pendientes anteriores no sustituyen esta actualización.
+**Catorce casos completos en motor, dos parciales:** V14 requiere la interacción real Borrar selección; V16 requiere guardar como archivo NUEVO, cerrar, reabrir y refrescar Desktop. Sus componentes DAX y refresco/reconexión sí pasaron. Herramienta de control visual falló al inicializar kernel assets (os error 3), por lo que no se afirma apertura normal PBIP, interacción ni guardado de UI. No se cambió política de seguridad. SDK funcionó con Windows PowerShell/.NET Framework, sin instalaciones.
+
+Archivos reproducibles en tools/bi: build_project.py, serialize_project.py, discover_runtime.py, apply_runtime.py y validate_runtime.py. Generación/roundtrip repetidos en Aurelia_codegen_check; TMDL coincide con el principal sincronizado desde el serializador del motor. Evidencia esperada/observada y snapshot privados excluidos de Git. No se editó ningún binario PBIX ni se abrió el original; no se encontró un PBIX previo dentro del repositorio y no se afirma su hash fuera de él.
+
+Control final: 28 archivos históricos src/tests/tools idénticos a HEAD, dos PDF corporativos intactos, siete hashes de entradas Aurelia coincidentes con EDA y 59 artefactos BI excluidos; enlaces, sintaxis Python y git diff --check correctos.
+
+Pendiente únicamente cierre Desktop V14/V16 y aceptación BI, sin dashboard definitivo ni ML. No se reejecutó pipeline ni se alteraron fuentes DE/EDA, entregable aprobado, configuración global Git, commit o push. Los apartados siguientes conservan antecedentes; estados de diseño/ejecución pendientes anteriores quedan superados solo en el alcance probado aquí.
 
 ## Entregable editorial actualizado — 2026-12-02
 

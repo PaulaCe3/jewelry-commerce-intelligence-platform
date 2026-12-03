@@ -1,6 +1,6 @@
 # Validación del modelo semántico — Aurelia sintética
 
-Fecha: 2026-12-02. **Referencia EDA/SQLite comprobada; implementación M, relaciones y DAX pendientes de ejecutar en Power BI.** No confundir verificación de referencia con aprobación de un modelo todavía no construido.
+Fecha: 2026-12-02. **Referencia comprobada y modelo implementado/procesado en motor Power BI.** [Evidencia ejecutada](BI_RUNTIME_VALIDATION.md): 16 contrastes DAX coincidentes; V01–V13 y V15 aprobados en motor, V14/V16 parciales. No confundir estos resultados con guardar/reabrir o interactuar por UI en Desktop.
 
 ## Evidencia y reproducción
 
@@ -24,11 +24,11 @@ DAX_NOT_EXECUTED POWER_QUERY_NOT_EXECUTED DESKTOP_ACCEPTANCE_PENDING
 | Nivel | Estado de esta entrega | Evidencia requerida para aprobar BI |
 |---|---|---|
 | Referencia EDA/CSV/SQLite | Ejecutado satisfactoriamente | Hashes, claves, referencias y ocho consultas agregadas |
-| Preparación M | Especificada, no ejecutada | Tipos, errores cero, conteos, lookup many-to-one sin expansión |
-| Relaciones | Diseñadas, no creadas | Captura de ocho relaciones activas 1:* Simple y calendario marcado |
-| Medidas DAX | Fórmulas redactadas, no compiladas | Compilación en Desktop y todas las consultas esperadas |
-| Interacción y filtros | Matriz especificada, no probada | Casos positivos, incompatibilidades BLANK y combinaciones |
-| Persistencia y refresco PBIX | No ejecutado | Guardar/reabrir/refrescar copia nueva sin cambiar totales |
+| Preparación M | Procesada; nueve particiones Ready y conteos observados | Tipos, errores cero, conteos, lookup many-to-one sin expansión |
+| Relaciones | Ocho relaciones exactas observadas por TOM | Captura de ocho relaciones activas 1:* Simple y calendario marcado |
+| Medidas DAX | 30 incorporadas; 21 públicas y contextos evaluados por ADOMD | Compilación en Desktop y todas las consultas esperadas |
+| Interacción y filtros | DAX comprobado; interacción V14 UI pendiente | Casos positivos, incompatibilidades BLANK y combinaciones |
+| Persistencia y refresco PBIX | Refresco TOM/reconexión comprobados; guardar/reabrir Desktop pendiente | Guardar/reabrir/refrescar copia nueva sin cambiar totales |
 
 ## Resultados globales de referencia
 
@@ -46,7 +46,7 @@ DAX_NOT_EXECUTED POWER_QUERY_NOT_EXECUTED DESKTOP_ACCEPTANCE_PENDING
 | Media / mediana / mínimo / máximo esperado ALL | 62.50 / 52.50 / 5 / 185 USD |
 | Media / mediana / mínimo / máximo esperado PAID | 61.333333… / 40 / 5 / 155 USD |
 
-El calendario de 365 filas es resultado esperado del diseño DAX, no una tabla ya ejecutada en Desktop. Comprobar Date única, sin blancos ni huecos, año completo 2025; no interpretar días sin pedidos como filas perdidas.
+El calendario de 365 filas se observó en el motor mediante COUNTROWS, DataCategory=Time y Date.IsKey=true; la certificación visual Desktop sigue pendiente. Comprobar Date única, sin blancos ni huecos, año completo 2025; no interpretar días sin pedidos como filas perdidas.
 
 ## Desgloses comprobados como referencia
 
@@ -79,22 +79,22 @@ Ejecutar [VALIDATE.dax](bi/VALIDATE.dax) con las medidas persistidas de [MEASURE
 
 | Caso | Filtro / acción | Esperado | Estado |
 |---|---|---|---|
-| V01 | Sin filtro | Globales anteriores; diferencias en centavos=0 | Pendiente Desktop |
-| V02 | DimPedido estado OPEN | Pedidos=10; PAID=0; importe PAID/capturado/reembolso/neto=0 | Pendiente Desktop |
-| V03 | DimPedido estado CANCELLED | Pedidos=5; importe PAID/capturado/reembolso/neto=0 | Pendiente Desktop |
-| V04 | SIM-RING | Unidades 74, PAID 39, artículos PAID 640 USD, pedidos con artículos 30, recibidas 2; cabeceras/capturado/reembolso/neto BLANK | Pendiente Desktop |
-| V05 | SIM-PENDANT | Recibidas=0; no perder categoría; medidas financieras BLANK | Pendiente Desktop |
-| V06 | return_status=REQUESTED | Evento=1, nominal=1, recibidas=0, pendientes=1; otras familias BLANK | Pendiente Desktop |
-| V07 | refund_status=REQUESTED | Evento=1, completado=0, pendiente/comprometido=2 USD; capturado/neto BLANK | Pendiente Desktop |
-| V08 | payment_status=FAILED | Capturado=0; reembolso/neto BLANK | Pendiente Desktop |
-| V09 | Fecha pedido 01–15 enero | Pedidos=15; capturado 385, completado 14, neto 371 USD | Pendiente Desktop |
-| V10 | Fecha pedido 16–30 enero | Pedidos=15; capturado 535, completado 0, neto 535 USD | Pendiente Desktop |
-| V11 | 2025-02-01 | Conteos/sumas=0, distribución BLANK | Pendiente Desktop |
-| V12 | Producto + estado PAID | Desgloses de artículos PAID anteriores; no forzar cabecera ni importes financieros | Pendiente Desktop |
-| V13 | Producto + refund_status | Todas las familias incompatibles BLANK; no 0 artificial ni total ignorando filtro | Pendiente Desktop |
-| V14 | Quitar filtro incompatible | Restaurar totales; probar Borrar selección y no solo Seleccionar todo | Pendiente Desktop |
-| V15 | Totales por producto | Unidades/importes aditivos; pedidos distintos total=30; no mostrar tarjetas financieras dentro de un visual por producto | Pendiente Desktop |
-| V16 | Guardar, cerrar, reabrir, actualizar | Medidas persisten y mismas referencias/totales; sin archivos fuente modificados | Pendiente Desktop |
+| V01 | Sin filtro | Globales anteriores; diferencias en centavos=0 | APROBADO motor (ADOMD) |
+| V02 | DimPedido estado OPEN | Pedidos=10; PAID=0; importe PAID/capturado/reembolso/neto=0 | APROBADO motor (ADOMD) |
+| V03 | DimPedido estado CANCELLED | Pedidos=5; importe PAID/capturado/reembolso/neto=0 | APROBADO motor (ADOMD) |
+| V04 | SIM-RING | Unidades 74, PAID 39, artículos PAID 640 USD, pedidos con artículos 30, recibidas 2; cabeceras/capturado/reembolso/neto BLANK | APROBADO motor (ADOMD) |
+| V05 | SIM-PENDANT | Recibidas=0; no perder categoría; medidas financieras BLANK | APROBADO motor (ADOMD) |
+| V06 | return_status=REQUESTED | Evento=1, nominal=1, recibidas=0, pendientes=1; otras familias BLANK | APROBADO motor (ADOMD) |
+| V07 | refund_status=REQUESTED | Evento=1, completado=0, pendiente/comprometido=2 USD; capturado/neto BLANK | APROBADO motor (ADOMD) |
+| V08 | payment_status=FAILED | Capturado=0; reembolso/neto BLANK | APROBADO motor (ADOMD) |
+| V09 | Fecha pedido 01–15 enero | Pedidos=15; capturado 385, completado 14, neto 371 USD | APROBADO motor (ADOMD) |
+| V10 | Fecha pedido 16–30 enero | Pedidos=15; capturado 535, completado 0, neto 535 USD | APROBADO motor (ADOMD) |
+| V11 | 2025-02-01 | Conteos/sumas=0, distribución BLANK | APROBADO motor (ADOMD) |
+| V12 | Producto + estado PAID | Desgloses de artículos PAID anteriores; no forzar cabecera ni importes financieros | APROBADO motor (ADOMD) |
+| V13 | Producto + refund_status | Todas las familias incompatibles BLANK; no 0 artificial ni total ignorando filtro | APROBADO motor (ADOMD) |
+| V14 | Quitar filtro incompatible | Restaurar totales; probar Borrar selección y no solo Seleccionar todo | PARCIAL: DAX correcto; UI pendiente |
+| V15 | Totales por producto | Unidades/importes aditivos; pedidos distintos total=30; no mostrar tarjetas financieras dentro de un visual por producto | APROBADO motor (ADOMD) |
+| V16 | Guardar, cerrar, reabrir, actualizar | Medidas persisten y mismas referencias/totales; sin archivos fuente modificados | PARCIAL: refresco/reconexión correctos; guardar/reabrir pendiente |
 
 Una matriz puede recalcular 906 USD en su total general aunque cada fila de producto sea BLANK al retirar el contexto de producto. Eso no autoriza usarla para un desglose financiero por producto: mantener esos visuales fuera del diseño. No sustituir BLANK por cero para aparentar compatibilidad.
 
@@ -104,4 +104,4 @@ V13 no tiene aún una consulta específica en VALIDATE.dax: añadir en una consu
 
 Conteos y sumas de enteros: igualdad exacta; reconvertir las sumas USD a centavos para contrastar y exigir cero diferencia de centavos. Medias/medianas: comparar con la fracción original y presentación a dos decimales; el medio PAID es 920/15, no exactamente 61.33. No alterar datos para que un formato visual cuadre.
 
-Registrar versión Desktop, fecha, ejecutor, rutas locales solo en evidencia privada, captura del modelo, resultado real de cada V01–V16 y desviaciones. No publicar PBIX/datos como evidencia automática. **BI solo podrá aceptarse cuando M, relaciones, medidas, filtros y persistencia estén ejecutados y aprobados.** Este documento y el cierre EDA no satisfacen por sí solos esa condición.
+Registrar versión Desktop, fecha, ejecutor, rutas locales solo en evidencia privada, captura del modelo, resultado real de cada V01–V16 y desviaciones. No publicar PBIX/datos como evidencia automática. **BI solo podrá aceptarse totalmente cuando también se complete la interacción V14 y guardar/reabrir V16.** M, relaciones, medidas y contextos de filtro ya cuentan con evidencia del motor. Este documento y el cierre EDA no satisfacen por sí solos esa condición.

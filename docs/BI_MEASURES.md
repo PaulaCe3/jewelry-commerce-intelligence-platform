@@ -1,6 +1,6 @@
 # Catálogo DAX v1 — Aurelia sintética
 
-Estado: fórmulas especificadas; **no compiladas ni ejecutadas en Power BI en esta entrega**. Resultados esperados contrastados con EDA/SQLite, no resultados de una ejecución DAX. Fecha: 2026-12-02.
+Estado: **21 medidas públicas y nueve auxiliares incorporadas al motor Power BI y ejecutadas mediante ADOMD**. Las 21 medidas globales y 16 contextos DAX coincidieron con los resultados esperados. [Evidencia](BI_RUNTIME_VALIDATION.md); faltan interacción V14 y ciclo de guardado/reapertura V16 en Desktop. Fecha: 2026-12-02.
 
 [Modelo, tablas y matriz de filtros](BI_SEMANTIC_MODEL.md). [Archivo completo](bi/MEASURES.dax) incluye nueve auxiliares booleanos y 21 medidas públicas; [consultas de aceptación](bi/VALIDATE.dax) suponen las medidas incorporadas al modelo. Los nombres son exactos, sin renombrar tablas o columnas a mitad de la guía.
 
@@ -165,4 +165,4 @@ No se incluyen margen, beneficio, ingresos contables, conversión, clientes, coh
 - [KEEPFILTERS](https://learn.microsoft.com/en-us/dax/keepfilters-function-dax): intersección con selección existente.
 - [Vista de consultas DAX](https://learn.microsoft.com/en-us/power-bi/transform-model/dax-query-view): diferencia entre medida de consulta y persistencia en el modelo.
 
-Las referencias verifican técnica/sintaxis documentada; no constituyen ejecución de las expresiones ni aprobación del modelo.
+Las referencias verifican técnica/sintaxis documentada. La ejecución real se acredita por BI_RUNTIME_VALIDATION.md, no por las referencias. La aceptación completa Desktop sigue pendiente.

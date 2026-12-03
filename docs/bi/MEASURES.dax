@@ -1,4 +1,5 @@
-// Aurelia sintetica. Diseno no ejecutado en motor DAX. Crear tablas antes de usar.
+// Aurelia sintetica. Medidas ejecutadas en motor local por TOM/ADOMD el 2026-12-02.
+// La persistencia e interaccion Desktop final siguen pendientes. Crear tablas antes de usar.
 DEFINE
     MEASURE Medidas[_Filtro Producto] = ISFILTERED(DimProducto)
 

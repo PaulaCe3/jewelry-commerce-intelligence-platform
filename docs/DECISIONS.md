@@ -95,3 +95,15 @@ Diseño: DimPedido compartida y FactPedido separada, cuatro hechos de detalle, D
 Alternativas descartadas: relacionar hechos de detalle, propagar producto a pagos mediante pedidos, sumar todo recorded_amount, ignorar filtros incompatibles devolviendo un total o reutilizar una fecha de pedido como captura financiera. Consecuencia: medidas financieras no admiten filtro producto; agregaciones de productos quedan físicas o de importe de línea. [Modelo](BI_SEMANTIC_MODEL.md), [catálogo](BI_MEASURES.md), [validación](BI_VALIDATION.md), [implementación](BI_IMPLEMENTATION.md).
 
 Se ejecutó únicamente un contraste acotado de seis exportaciones/EDA y ocho consultas read-only SQLite. Código M y DAX especificados, no ejecutados; aceptación BI pendiente de Desktop. Sin modificar DE/EDA, datos o PDF corporativo, instalar dependencias, commit o push.
+
+## 2026-12-02 — Implementación BI por PBIP/TMDL, TOM y ADOMD
+
+Se implementa el modelo ya diseñado, sin rediseñar DE/EDA. Proyecto privado nuevo bajo data/aurelia/bi, seis consultas M referenciando los CSV existentes, nueve tablas totales, ocho relaciones y 30 medidas. Serialización TOM/TMDL oficial con bibliotecas incluidas en Power BI 2.160.1151.0; no instalación de pbi-tools/Tabular Editor ni edición binaria PBIX. Cultura del motor es-AR preservada, conversión de fuente en-US y UTC antes de retirar zona para dateTime TOM.
+
+Se eligió Windows PowerShell/.NET Framework tras fallar carga SDK en PowerShell moderno; no se modificó ExecutionPolicy y los adaptadores usan comandos .NET directos, sin IEX. El control visual falló al inicializar: no se intentó automatización UI por PowerShell ni se afirmó guardado Desktop. Se aplicó TOM solo a la sesión nueva vacía identificada por PID/puerto/ID; refrescos posteriores exigen marcador Aurelia y no reemplazan otros modelos.
+
+Evidencia: refresco Full, nueve particiones Ready, conteos/relaciones/calendario/visibilidad observados y 16 contrastes DAX coincidentes. V14/V16 quedan parciales hasta interacción y guardar/reabrir Desktop; no se eleva una consulta DAX a prueba de interfaz. No hace falta introducir manualmente 30 medidas. [Resultado](BI_RUNTIME_VALIDATION.md) y [cierre](BI_AUTOMATION.md). Sin dashboard, ML, datos nuevos, commit o push.
+
+## 2026-12-03 ? Recuperaci?n del PBIP
+
+Corregida la omisi?n del metadato PBIR version.json en el generador y proyecto privado. Verificada nueva generaci?n y repetici?n de los 16 contrastes DAX en la sesi?n abierta desde el PBIP reparado. No se modifica la definici?n sem?ntica. Se versiona la implementaci?n y evidencia documental sin declarar aceptaci?n Desktop completa ni publicar datos o cach?s.
