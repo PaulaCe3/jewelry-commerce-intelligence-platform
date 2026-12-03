@@ -137,7 +137,7 @@ def pages():
     q.footer("CONTROL INTERNO  •  No forma parte de la presentación comercial final. No se atribuye saldo neto a productos.")
     return [a,b,d,q]
 
-def build(source,output):
+def build(source,output,commercial=False):
     source,output=source.resolve(),output.resolve()
     if PRIVATE not in source.parents or PRIVATE not in output.parents or output.exists(): raise ValueError("Use a new private destination")
     required=[source/"Aurelia.pbip",source/"Aurelia.Report/definition/version.json",source/"Aurelia.SemanticModel/definition/model.tmdl"]
@@ -149,7 +149,7 @@ def build(source,output):
         shutil.copytree(source/name,output/name,ignore=shutil.ignore_patterns(".pbi","pages") if name=="Aurelia.Report" else shutil.ignore_patterns(".pbi"))
     root=output/"Aurelia.Report/definition/pages"
     root.mkdir()
-    pp=pages()
+    pp=pages()[:3] if commercial else pages()
     for page in pp: page.save(root)
     write(root/"pages.json",{"$schema":SCHEMA+"pagesMetadata/1.0.0/schema.json","pageOrder":[p.id for p in pp],"activePageName":pp[0].id})
     # Preserve original semantic definitions byte for byte.
@@ -162,5 +162,6 @@ if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source",type=Path,default=PRIVATE/"Aurelia_semantic_v1")
     parser.add_argument("--output",type=Path,default=PRIVATE/"Aurelia_dashboard_v1_review")
+    parser.add_argument('--commercial',action='store_true',help='Exclude internal QA page')
     args=parser.parse_args()
-    build(args.source,args.output)
+    build(args.source,args.output,args.commercial)

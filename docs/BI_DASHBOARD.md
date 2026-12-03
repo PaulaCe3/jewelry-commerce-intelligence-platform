@@ -28,3 +28,7 @@ Se abrió la copia en un proceso Desktop independiente; se detectaron nueve tabl
 3. Actualizar desde Inicio en Desktop y guardar la copia; verificar reapertura y revalidar.
 4. Retirar QA de la versión comercial y preparar informe ejecutivo/entregable BI. No comenzar ML hasta cerrar alcance analítico.
 La copia, los datos, la caché y los recursos editoriales permanecen privados. Solo se versiona el generador y documentación. No se declara dashboard final ni aceptación de interfaz completa.
+
+## Copia comercial candidata ? 2026-12-03
+
+La usuaria confirm? que la tarjeta de saldo neto queda en blanco al seleccionar el producto en QA. El retorno a USD 906 mediante Borrar selecci?n a?n no se confirm? expl?citamente; V14 sigue parcial. Se gener? una copia privada independiente con tres p?ginas y 38 visuales mediante `py -B tools/bi/build_dashboard.py --commercial --output data/aurelia/bi/Aurelia_dashboard_commercial_v1`. Se verific? JSON, geometr?a y definici?n sem?ntica id?ntica. QA se conserva en la copia de revisi?n. Pendiente inspecci?n y aceptaci?n visual de las tres p?ginas y cierre de V14/V16.
