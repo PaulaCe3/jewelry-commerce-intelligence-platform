@@ -1,5 +1,9 @@
 # Estado del Proyecto 01
 
+## Estado vigente ? 2026-12-03 ? Dashboard BI generado y motor revalidado
+
+PBIP fuente guardado y reabierto en nueva sesi?n; refresco Full por TOM y 16/16 contrastes DAX. Generada copia de revisi?n independiente con 3 p?ginas anal?ticas y 1 QA, 45 visuales nativos, geometr?a revisada y definici?n sem?ntica id?ntica. La copia abri? en Desktop y su motor volvi? a superar metadata y 16/16 contrastes tras refresco. Pendientes inspecci?n visual, V14 interacci?n, refresco mediante interfaz y guardado/reapertura de la copia antes de aceptar el dashboard. [Dise?o, evidencia y cierre](BI_DASHBOARD.md). Se versiona el generador; artefactos y recursos privados excluidos.
+
 ## Estado vigente ? 2026-12-03 ? PBIP recuperado y motor revalidado
 
 Se corrigi? la omisi?n de version.json en el proyecto privado y el generador. La usuaria abri? el PBIP reparado y actualiz? fuentes desde Desktop. Nueva ejecuci?n del validador: metadata_pass=true, 16/16 contrastes DAX coincidentes. V14 (interacci?n real) y V16 (ciclo completo de guardado/reapertura/refresco) siguen pendientes. Se versionan scripts y documentaci?n; no se publican PBIP, cach?s, datos ni recursos editoriales. [Evidencia](BI_RUNTIME_VALIDATION.md).
