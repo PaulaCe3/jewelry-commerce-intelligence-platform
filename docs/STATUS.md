@@ -1,5 +1,13 @@
 # Estado del Proyecto 01
 
+## Estado vigente — 2026-12-03 · Dashboard PLATHEL v2 implementado
+
+Copia privada nueva de tres páginas, 61 elementos PBIR incluyendo navegación, textos y filtros; tema oficial Mineral / Mar, wordmark vectorial original y alternativa Segoe UI sin instalar fuentes. Modelo, DE/EDA, siete entradas y PDF corporativo permanecen intactos. Nueve pruebas nuevas aprobadas; 16/16 contrastes DAX y metadatos correctos tras reapertura; dos generaciones idénticas en 91 archivos y 17 archivos semánticos idénticos a la fuente.
+
+Inspeccionadas las tres páginas reales en Desktop; navegación, filtro físico aislado, filtro de producto y restablecimiento comprobados. V14 confirmada por la propietaria. V16 **parcial**: se guardó, cerró y reabrió; actualización de interfaz bloqueada por `Formula.Firewall` en FactDevolucion / Final, siete consultas afectadas. No se debilitó privacidad ni se cambió M. Pendientes: resolver clasificación de privacidad, repetir V16, aprobación estética final y comprobación de tooltips/resoluciones de uso. No generar todavía el informe ejecutivo final de BI. DE v1 y EDA v1 conservan su aceptación. [Detalle y reproducción](BI_DASHBOARD_PLATHEL.md).
+
+Los apartados siguientes conservan el historial de estados anteriores; sus pendientes se interpretan con las actualizaciones de este estado vigente.
+
 ## Estado vigente ? 2026-12-03 ? Dashboard BI generado y motor revalidado
 
 PBIP fuente guardado y reabierto en nueva sesi?n; refresco Full por TOM y 16/16 contrastes DAX. Generada copia de revisi?n independiente con 3 p?ginas anal?ticas y 1 QA, 45 visuales nativos, geometr?a revisada y definici?n sem?ntica id?ntica. La copia abri? en Desktop y su motor volvi? a superar metadata y 16/16 contrastes tras refresco. Pendientes inspecci?n visual, V14 interacci?n, refresco mediante interfaz y guardado/reapertura de la copia antes de aceptar el dashboard. [Dise?o, evidencia y cierre](BI_DASHBOARD.md). Se versiona el generador; artefactos y recursos privados excluidos.

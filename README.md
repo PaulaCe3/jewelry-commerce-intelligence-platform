@@ -2,6 +2,8 @@
 
 **Proyecto 01 del portfolio profesional de PLATHEL.** Caso de consultoría de datos para **Aurelia Jewelry**, una empresa ficticia de joyería.
 
+**Avance BI — 03/12/2026:** dashboard PLATHEL v2 de tres páginas en copia local independiente, tema Mineral / Mar reutilizable y generador reproducible. Nueve pruebas nuevas y 16 contrastes DAX aprobados; navegación y restablecimiento comprobados en Desktop. V14 confirmada por la propietaria. V16 parcial: guardado/reapertura comprobados, actualización de Desktop bloqueada por privacidad de Power Query. No se declara aceptación BI final. Data Engineering v1 y EDA v1 conservan su cierre aceptado. [Diseño, ejecución, evidencias y limitaciones](docs/BI_DASHBOARD_PLATHEL.md).
+
 El proyecto demuestra cómo auditar una fuente de comercio electrónico, conservar su trazabilidad y resolver incertidumbres antes de construir métricas de negocio. El trabajo actual se centra en ingeniería y calidad de datos; sigue en desarrollo.
 
 ## Línea REES46 — estado del proyecto
@@ -21,7 +23,7 @@ La normalización conserva 95.911 registros: 90.559 filas de 13 campos y 5.352 d
 
 Aurelia Jewelry es ficticia. Se implementó una primera entrega vertical con datos sintéticos originales de PLATHEL: contratos de pedidos/artículos/pagos, generador determinista, staging transaccional con rechazos, integración y hechos dimensionales separados. Los importes USD son simulados; no son ventas observadas ni ingresos contables. No se copian datos ni distribuciones de REES46 u Olist. Olist queda descartado por ahora como fuente del portfolio comercial.
 
-Código: src/aurelia; artefactos locales excluidos: data/aurelia. REES46, sus contratos y su evidencia SQLite permanecen independientes. Data Engineering sigue abierto; la validación semántica REES46 no se cierra por disponer de una simulación.
+Código: src/aurelia; artefactos locales excluidos: data/aurelia. REES46, sus contratos y su evidencia SQLite permanecen independientes. Data Engineering v1 de Aurelia conserva su cierre aceptado dentro del alcance documentado; la validación semántica REES46 no se cierra por disponer de una simulación.
 
 ```powershell
 python -B tests/run_aurelia_suite.py

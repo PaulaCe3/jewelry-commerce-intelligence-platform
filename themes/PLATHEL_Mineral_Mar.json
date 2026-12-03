@@ -1,0 +1,16 @@
+{
+  "name": "PLATHEL_Mineral_Mar",
+  "dataColors": ["#404245", "#4F5948", "#B9BABA", "#5F5D5C", "#D1D3D3"],
+  "background": "#EEEFEF",
+  "foreground": "#141616",
+  "tableAccent": "#4F5948",
+  "good": "#4F5948",
+  "neutral": "#5F5D5C",
+  "bad": "#6B3037",
+  "textClasses": {
+    "label": {"fontFace": "Segoe UI", "fontSize": 13, "color": "#404245"},
+    "callout": {"fontFace": "Segoe UI", "fontSize": 36, "color": "#141616"},
+    "title": {"fontFace": "Segoe UI", "fontSize": 16, "color": "#141616"},
+    "header": {"fontFace": "Segoe UI", "fontSize": 16, "color": "#141616"}
+  }
+}

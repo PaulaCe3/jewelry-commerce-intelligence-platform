@@ -1,5 +1,13 @@
 # Implementación BI v1 y validación real del motor
 
+## Actualización — 2026-12-03 · Copia dashboard PLATHEL v2
+
+Nueva sesión tras guardar/cerrar/reabrir: metadata_pass=true, 16/16 contrastes DAX, nueve tablas, ocho relaciones activas simples y 30 medidas. Siete hashes de entrada iguales al baseline EDA; 17 archivos de definición semántica idénticos a la fuente. Se inspeccionaron las tres páginas y se probaron navegación, filtros de producto/físicos y restablecimiento.
+
+V14 queda confirmada por la propietaria según su solicitud. **V16 no está íntegramente aprobada:** el refresco de interfaz informa siete consultas bloqueadas por privacidad en FactDevolucion, paso Final (`Formula.Firewall`). Guardado y reapertura sí comprobados. El refresco Full TOM anterior no demuestra que Power Query Desktop supere su propia barrera de privacidad. No se desactivaron controles ni se alteró el modelo. El validador genérico sigue emitiendo manual_pending; este suplemento distingue los hechos posteriores de sus etiquetas genéricas. [Evidencias y limitaciones actuales](BI_DASHBOARD_PLATHEL.md).
+
+## Informe histórico inicial
+
 Fecha: 2026-12-02. Aurelia Jewelry es ficticia; todos los resultados son sintéticos. **Modelo implementado y procesado en el motor local; aceptación completa Desktop pendiente de V14/V16.** No es un dashboard ni una publicación a Power BI Service.
 
 ## Qué se implementó

@@ -1,5 +1,13 @@
 # Decisiones del proyecto
 
+## 2026-12-03 — Dashboard PLATHEL v2 en copia independiente
+
+Se crea una extensión modular de presentación, sin modificar el generador histórico ni el modelo. Se utiliza el SVG original del wordmark extraído del manual local y la paleta oficial, incluido musgo #4F5948. Segoe UI sustituye únicamente las tipografías no instaladas en visuales nativos. Recursos oficiales, fuentes, PBIP, cachés y datos quedan fuera de Git; se publican generador, pruebas, tema y documentación.
+
+Nombres de productos mediante leyenda de presentación conservando claves; no se añaden atributos semánticos. Ecuación financiera no aditiva, producto sin asignación de pagos/reembolsos, regiones física/financiera y filtros locales separados. Navegación y limpieza nativas probadas en Desktop.
+
+Se mantienen separados nueve tests estructurales aprobados, 16 contrastes DAX coincidentes e inspección de las tres páginas. V14 se registra como confirmación de la propietaria. V16 permanece parcial: guardar/cerrar/reabrir funciona; refresco UI falla por Formula.Firewall en FactDevolucion. Se descarta desactivar privacidad o cambiar M para aparentar aprobación. Pendientes de diseño y limitaciones en [BI_DASHBOARD_PLATHEL.md](BI_DASHBOARD_PLATHEL.md). La propietaria autoriza publicar avances con su estado explícito; no se declara aceptación BI final ni se produce aún el informe ejecutivo.
+
 ## 2026-10-19 — Normalización estructural conservadora v1
 
 Decisión: implementar el pipeline autorizado usando solo biblioteca estándar. Salida JSONL con valores originales como texto, nombres técnicos posicionales para anchura 13 y sin alineación para anchura 11. Preservar repeticiones y marcar incertidumbres. Clave técnica: hash del archivo y línea física.

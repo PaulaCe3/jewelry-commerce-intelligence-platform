@@ -1,4 +1,6 @@
 # Aurelia — Dashboard BI v1 (revisión)
+
+**Referencia histórica:** el avance vigente del 03/12/2026 está en [Dashboard PLATHEL v2](BI_DASHBOARD_PLATHEL.md), copia independiente con identidad oficial y revisión real de las tres páginas. V14 fue confirmada por la propietaria; V16 sigue parcial por bloqueo de privacidad en el refresco Desktop. Los pendientes descritos abajo corresponden a las comprobaciones originales de v1.
 Fecha: 2026-12-03. Caso de portfolio exclusivamente sintético.
 
 ## Alcance y reproducción
