@@ -1,5 +1,11 @@
 # Decisiones del proyecto
 
+## 2026-12-04 — Fjord Blue y musgo autorizados para el dashboard
+
+Se aplica la instrucción posterior de la propietaria: Fjord #3E5862 y musgo #657B56 complementan Mineral / Mar; el nuevo musgo sustituye #4F5948 en esta presentación sin cambiar el manual original. Azul para navegación, finanzas e institución; verde para completados/recibidos y acentos relevantes; Deep Rock para la jerarquía máxima. No se codifica toda la semántica solo por color: medidas, etiquetas y leyendas siguen explícitas.
+
+Contraste sobre Foam: Fjord 6,56:1 y musgo 4,03:1; musgo limitado a cifras grandes y marcas, texto pequeño oscuro. La página activa se identifica mediante textbox nativo de fondo Fjord, conservando dos botones para los demás destinos; evita la atenuación observada del botón hacia su propia página. Copia independiente Fjord, modelo y fuentes intactos; 13 pruebas y 16 contrastes DAX aprobados, revisión visual de las tres páginas. No se declara resuelto V16 ni se repite su bloqueo de privacidad. Se publican únicamente código, tema, pruebas y documentación; no PBIP, recursos internos, cachés o datos. [Detalle](BI_DASHBOARD_PLATHEL.md).
+
 ## 2026-12-03 — Dashboard PLATHEL v2 en copia independiente
 
 Se crea una extensión modular de presentación, sin modificar el generador histórico ni el modelo. Se utiliza el SVG original del wordmark extraído del manual local y la paleta oficial, incluido musgo #4F5948. Segoe UI sustituye únicamente las tipografías no instaladas en visuales nativos. Recursos oficiales, fuentes, PBIP, cachés y datos quedan fuera de Git; se publican generador, pruebas, tema y documentación.

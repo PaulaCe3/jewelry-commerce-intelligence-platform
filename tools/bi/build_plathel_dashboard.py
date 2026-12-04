@@ -14,7 +14,17 @@ from build_dashboard import Page, ROOT, PRIVATE, SCHEMA, lit, color, obj, named,
 
 ROCK, GRAPHITE, BASALT = '#141616','#404245','#5F5D5C'
 PLATINUM, MIST, FOAM = '#B9BABA','#D1D3D3','#EEEFEF'
-MOSS, WINE = '#4F5948','#6B3037'
+FJORD, MOSS, WINE = '#3E5862','#657B56','#6B3037'
+# Complementos autorizados por la propietaria el 2026-12-04.
+# Musgo: cifras grandes o marcas gráficas; no texto pequeño sobre Foam (4,03:1).
+METRIC_COLORS = {
+    'Pedidos': FJORD, 'Pedidos pagados': MOSS,
+    'Pagos capturados USD': FJORD, 'Reembolsos completados USD': MOSS,
+    'Reembolsos pendientes USD': FJORD, 'Importe medio esperado USD': FJORD,
+    'Mediana importe esperado USD': MOSS, 'Unidades pedidas': FJORD,
+    'Unidades pagadas': MOSS, 'Importe articulos pagados USD': FJORD,
+    'Unidades devueltas recibidas': MOSS,
+}
 FONT='Segoe UI' # fallback portable: no instalación de Space Grotesk/Inter
 W,H=1440,900
 
@@ -30,23 +40,34 @@ class EditorialPage(Page):
         self.add(key,'textbox',x,y,w,h,objects={'general':obj(paragraphs=[{'textRuns':[{'value':text,'textStyle':{'fontFamily':FONT,'fontSize':f'{size}px','color':fg}}],'horizontalTextAlignment':'left'}])},vco=frame(bg=bg))
         self.visuals[-1]['visual']['visualContainerObjects']['padding']=obj(left=lit(0),right=lit(0),top=lit(0),bottom=lit(0))
 
-    def button(self,key,label,x,y,w,target=None,active=False,clear=False):
-        bg=ROCK if active else FOAM;fg=FOAM if active else GRAPHITE
+    def button(self,key,label,x,y,w,target=None,clear=False):
+        bg=FOAM;fg=GRAPHITE
         objects={
          'text':[{'properties':{'show':lit(True)}},{'selector':{'id':'default'},'properties':{'text':lit(label),'fontFamily':lit(FONT),'fontSize':lit(12),'fontColor':color(fg),'horizontalAlignment':lit('center')}}],
          'icon':[{'properties':{'show':lit(False)}},{'selector':{'id':'default'},'properties':{'shapeType':lit('blank'),'placement':lit('left')}}],
          'fill':[{'properties':{'show':lit(True)}},{'selector':{'id':'default'},'properties':{'fillColor':color(bg)}},{'selector':{'id':'hover'},'properties':{'fillColor':color(MIST)}}],
          'outline':obj(show=lit(False)),
          'shape':[{'properties':{'tileShape':lit('rectangleRounded'),'roundEdge':lit(0)}},{'selector':{'id':'default'},'properties':{'tileShape':lit('rectangleRounded')}}]}
+        objects['fill'].append({'selector':{'id':'disabled'},'properties':{'fillColor':color(MIST)}})
+        objects['text'].extend([
+            {'selector':{'id':'hover'},'properties':{'fontColor':color(GRAPHITE)}},
+            {'selector':{'id':'disabled'},'properties':{'fontColor':color(GRAPHITE)}}])
         vco=frame();vco['visualLink']=obj(show=lit(True),type=lit('ClearAllSlicers' if clear else 'PageNavigation'),**({'navigationSection':lit(target)} if target else {}),tooltip=lit('Borrar los filtros de esta página' if clear else 'Ir a '+label))
         self.add(key,'actionButton',x,y,w,44,objects=objects,vco=vco)
 
     def header(self,num,title,sub,allpages):
         self.add('official-wordmark','image',48,28,160,26,objects={'general':obj(imageUrl={'expr':{'ResourcePackageItem':{'PackageName':'RegisteredResources','PackageType':1,'ItemName':'PLATHEL_wordmark.svg'}}})},vco=frame())
         self.visuals[-1]['visual']['visualContainerObjects']['padding']=obj(left=lit(0),right=lit(0),top=lit(0),bottom=lit(0))
-        self.text('project','AURELIA JEWELRY   /   INTELIGENCIA COMERCIAL SINTÉTICA',238,29,550,30,13,BASALT)
+        self.text('project','AURELIA JEWELRY   /   INTELIGENCIA COMERCIAL SINTÉTICA',238,29,550,30,13,FJORD)
         for i,page in enumerate(allpages):
-            self.button('nav-'+page.key,page.name,824+i*192,24,184,page.id,page is self)
+            if page is self:
+                # Un botón hacia su propia página se atenúa por Desktop.
+                # Pestaña nativa informativa: azul exacto y sin acción redundante.
+                self.text('nav-'+page.key,page.name,824+i*192,24,184,44,16,FOAM,FJORD)
+                tab=self.visuals[-1]['visual']
+                tab['objects']['general'][0]['properties']['paragraphs'][0]['horizontalTextAlignment']='center'
+                tab['visualContainerObjects']['padding']=obj(left=lit(0),right=lit(0),top=lit(10),bottom=lit(10))
+            else:self.button('nav-'+page.key,page.name,824+i*192,24,184,page.id)
         self.text('title',title,48,102,852,58,35,ROCK)
         self.text('subtitle',sub,48,164,1344,40,16,BASALT)
 
@@ -62,7 +83,7 @@ class EditorialPage(Page):
     def card(self,key,measure,label,x,y,w,h=140,hero=False,size=36):
         if measure.endswith('USD') and w<280:size=min(size,26)
         self.add(key,'cardVisual',x,y,w,h,{'Data':[m(measure,label)]},
-            {'value':named(fontSize=lit(size),fontColor=color(FOAM if hero else ROCK),fontFamily=lit(FONT)),
+            {'value':named(fontSize=lit(size),fontColor=color(FOAM if hero else METRIC_COLORS.get(measure,ROCK)),fontFamily=lit(FONT)),
              'label':named(show=lit(True),text=lit(label),fontSize=lit(11 if w<240 else 13),fontColor=color(MIST if hero else BASALT),fontFamily=lit(FONT)),
              'fillCustom':named(show=lit(True),fillColor=color(ROCK if hero else FOAM)),
              'padding':named(paddingUniform=lit(8)),
@@ -74,7 +95,7 @@ class EditorialPage(Page):
         q={'Category':[c(table,field)],'Y':series}
         if tooltip:q['Tooltips']=[m(t) for t in tooltip]
         self.add(key,'clusteredColumnChart' if table=='DimProducto' else 'clusteredBarChart',x,y,w,h,q,
-            {'dataPoint':[{'properties':{'defaultColor':color(GRAPHITE)}}]+[{'properties':{'fill':color(GRAPHITE if i==0 else MOSS)},'selector':{'metadata':s['queryRef']}} for i,s in enumerate(series)],
+            {'dataPoint':[{'properties':{'defaultColor':color(METRIC_COLORS.get(measures[0][0],GRAPHITE))}}]+[{'properties':{'fill':color(METRIC_COLORS.get(measure,GRAPHITE))},'selector':{'metadata':s['queryRef']}} for (measure,_),s in zip(measures,series)],
              'labels':obj(show=lit(True),fontSize=lit(13),color=color(ROCK)),
              'categoryAxis':obj(fontSize=lit(10 if table=='DimProducto' else 13),fontFamily=lit(FONT),fontColor=color(GRAPHITE),maxSize=lit(45)),
              'valueAxis':obj(start=lit(0),fontSize=lit(12),fontFamily=lit(FONT),fontColor=color(BASALT)),
@@ -124,8 +145,8 @@ def pages():
     b.text('product-key','Pendientes · SIM-EARRING      Colgantes · SIM-PENDANT      Anillos · SIM-RING',48,777,1344,36,14,GRAPHITE)
     b.footer('DATOS SINTÉTICOS · Se conservan las referencias originales. Sin pagos, saldo neto o reembolsos financieros por producto.')
     d.header('03','Devoluciones y reembolsos','Seguimiento separado de operaciones físicas y financieras',allpages);d.common_filters()
-    d.text('physical-label','01   DEVOLUCIONES FÍSICAS',48,224,616,35,15,MOSS)
-    d.text('financial-label','02   REEMBOLSOS FINANCIEROS',712,224,680,35,15,MOSS)
+    d.text('physical-label','01   DEVOLUCIONES FÍSICAS',48,224,616,35,15,GRAPHITE)
+    d.text('financial-label','02   REEMBOLSOS FINANCIEROS',712,224,680,35,15,FJORD)
     d.card('return-events','Devoluciones eventos','Eventos de devolución',48,274,284,124,size=32)
     d.card('received-units','Unidades devueltas recibidas','Unidades recibidas',356,274,308,124,size=32)
     d.card('refund-events','Reembolsos eventos','Eventos de reembolso',712,274,210,124,size=32)
@@ -163,12 +184,12 @@ def build(source,output,manual):
     count=0
     for f in (source/'Aurelia.SemanticModel').rglob('*'):
         if f.is_file() and '.pbi' not in f.parts:assert f.read_bytes()==(output/f.relative_to(source)).read_bytes();count+=1
-    write(output/'design_manifest.json',{'source_version':'commercial_v1','design':'PLATHEL_v2','pages':3,'visuals':sum(len(p.visuals) for p in pp),'semantic_files_unchanged':count,'wordmark_sha256':hashlib.sha256(wordmark).hexdigest(),'font':'Segoe UI fallback; official wordmark SVG preserved','status':'GENERATED_REQUIRES_DESKTOP_REVIEW'})
+    write(output/'design_manifest.json',{'source_version':source.name,'design':'PLATHEL_v2_Fjord_Moss_20261204','pages':3,'visuals':sum(len(p.visuals) for p in pp),'semantic_files_unchanged':count,'wordmark_sha256':hashlib.sha256(wordmark).hexdigest(),'font':'Segoe UI fallback; official wordmark SVG preserved','status':'GENERATED_REQUIRES_DESKTOP_REVIEW'})
     print('PLATHEL_V2_GENERATED pages=3 visuals='+str(sum(len(p.visuals) for p in pp))+'; model byte-identical; Desktop review pending')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--source',type=Path,default=PRIVATE/'Aurelia_dashboard_commercial_v1')
-    p.add_argument('--output',type=Path,default=PRIVATE/'Aurelia_dashboard_PLATHEL_v2')
+    p.add_argument('--source',type=Path,default=PRIVATE/'Aurelia_dashboard_PLATHEL_v2')
+    p.add_argument('--output',type=Path,default=PRIVATE/'Aurelia_dashboard_PLATHEL_v2_fjord')
     p.add_argument('--brand-manual',type=Path,default=ROOT.parents[1]/'LOGOS/PLATHEL_Manual_Maestro_Identidad.docx')
     a=p.parse_args();build(a.source,a.output,a.brand_manual)

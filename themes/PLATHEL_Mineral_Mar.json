@@ -1,10 +1,10 @@
 {
   "name": "PLATHEL_Mineral_Mar",
-  "dataColors": ["#404245", "#4F5948", "#B9BABA", "#5F5D5C", "#D1D3D3"],
+  "dataColors": ["#3E5862", "#657B56", "#404245", "#5F5D5C", "#B9BABA", "#D1D3D3"],
   "background": "#EEEFEF",
   "foreground": "#141616",
-  "tableAccent": "#4F5948",
-  "good": "#4F5948",
+  "tableAccent": "#3E5862",
+  "good": "#657B56",
   "neutral": "#5F5D5C",
   "bad": "#6B3037",
   "textClasses": {

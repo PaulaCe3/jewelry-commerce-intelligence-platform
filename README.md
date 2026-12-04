@@ -2,6 +2,8 @@
 
 **Proyecto 01 del portfolio profesional de PLATHEL.** Caso de consultoría de datos para **Aurelia Jewelry**, una empresa ficticia de joyería.
 
+**Sistema cromático BI — 04/12/2026:** Fjord Blue `#3E5862` para navegación activa e información financiera, musgo `#657B56` para completados y acentos orgánicos, con Mineral / Mar predominante. Variante local independiente `Aurelia_dashboard_PLATHEL_v2_fjord`, tema reutilizable actualizado y 13 pruebas aprobadas. Modelo intacto; V16 continúa parcial por privacidad de Power Query. [Aplicación, contraste y verificaciones](docs/BI_DASHBOARD_PLATHEL.md).
+
 **Avance BI — 03/12/2026:** dashboard PLATHEL v2 de tres páginas en copia local independiente, tema Mineral / Mar reutilizable y generador reproducible. Nueve pruebas nuevas y 16 contrastes DAX aprobados; navegación y restablecimiento comprobados en Desktop. V14 confirmada por la propietaria. V16 parcial: guardado/reapertura comprobados, actualización de Desktop bloqueada por privacidad de Power Query. No se declara aceptación BI final. Data Engineering v1 y EDA v1 conservan su cierre aceptado. [Diseño, ejecución, evidencias y limitaciones](docs/BI_DASHBOARD_PLATHEL.md).
 
 El proyecto demuestra cómo auditar una fuente de comercio electrónico, conservar su trazabilidad y resolver incertidumbres antes de construir métricas de negocio. El trabajo actual se centra en ingeniería y calidad de datos; sigue en desarrollo.

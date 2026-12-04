@@ -1,5 +1,11 @@
 # Estado del Proyecto 01
 
+## Estado vigente — 2026-12-04 · Complementos Fjord / musgo aplicados
+
+Variante nueva `Aurelia_dashboard_PLATHEL_v2_fjord`: Fjord #3E5862 y musgo #657B56 autorizados expresamente por la propietaria; Deep Rock conserva la mayor jerarquía y Mineral / Mar predomina. Generador y tema actualizados; 13 pruebas aprobadas, incluidas cuatro de color/contraste. Las tres páginas fueron inspeccionadas en Desktop y la navegación entre ellas comprobada. Pestaña activa informativa para evitar la atenuación de botones hacia su propia página.
+
+Guardado/reapertura efectuados; 16/16 contrastes DAX y metadatos correctos en la sesión reabierta. No se alteran el modelo, DE, EDA ni fuentes. Se conservan versiones previas y exclusiones. V14 mantiene la confirmación de la propietaria; V16 sigue parcial por el bloqueo de privacidad documentado el 03/12, no reintentado en este ajuste cromático. Pendientes: aprobación estética y resolución del refresco Desktop sin debilitar privacidad. [Detalle](BI_DASHBOARD_PLATHEL.md).
+
 ## Estado vigente — 2026-12-03 · Dashboard PLATHEL v2 implementado
 
 Copia privada nueva de tres páginas, 61 elementos PBIR incluyendo navegación, textos y filtros; tema oficial Mineral / Mar, wordmark vectorial original y alternativa Segoe UI sin instalar fuentes. Modelo, DE/EDA, siete entradas y PDF corporativo permanecen intactos. Nueve pruebas nuevas aprobadas; 16/16 contrastes DAX y metadatos correctos tras reapertura; dos generaciones idénticas en 91 archivos y 17 archivos semánticos idénticos a la fuente.
