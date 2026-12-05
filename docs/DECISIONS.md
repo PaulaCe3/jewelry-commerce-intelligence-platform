@@ -1,5 +1,13 @@
 # Decisiones del proyecto
 
+## 2026-12-05 — Refinamiento editorial bilingüe v3
+
+Se implementan copias ES/EN separadas, sin sobrescribir Fjord ni versiones anteriores. Etiquetas calculadas unívocas conservan claves y relaciones; se amplían tres guardas técnicas para reconocer filtros sobre etiquetas, sin modificar los cálculos de las 21 medidas públicas. Se mantienen nueve tablas, ocho relaciones y 30 medidas. No se atribuyen pagos/reembolsos a productos. El marcador de catálogo desconocido se exige ausente mediante DAX.
+
+Space Grotesk para títulos/cifras y Switzer para cuerpo, con Medium/Semibold donde corresponde. La propietaria autorizó instalar Space Grotesk desde recursos locales para su usuario; no se descargaron fuentes. Se rechazó la sustitución inicial por Times, se reiniciaron las sesiones y se verificaron las fuentes reales en PDF nativo, además del JSON. Se conserva el wordmark original y se retira Inter del sistema BI vigente, sin reescribir entregables históricos protegidos.
+
+Navegación sin números, Product Intelligence en ambas copias, Postventa corto en ES, filtros más altos, reset Fjord opaco y barras de productos horizontales. Se conserva el formato monetario dinámico histórico. La copia inglesa traduce negocio y presentación, pero «Todas» y otros textos nativos dependen del idioma de Desktop; no se cambió la preferencia global. V16 sigue parcial. [Contratos, pruebas y limitaciones](BI_EDITORIAL_V3.md). Se autoriza publicación por instrucción expresa de la propietaria, excluyendo datos, PBIP, fuentes y recursos privados.
+
 ## 2026-12-04 — Fjord Blue y musgo autorizados para el dashboard
 
 Se aplica la instrucción posterior de la propietaria: Fjord #3E5862 y musgo #657B56 complementan Mineral / Mar; el nuevo musgo sustituye #4F5948 en esta presentación sin cambiar el manual original. Azul para navegación, finanzas e institución; verde para completados/recibidos y acentos relevantes; Deep Rock para la jerarquía máxima. No se codifica toda la semántica solo por color: medidas, etiquetas y leyendas siguen explícitas.

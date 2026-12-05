@@ -1,5 +1,11 @@
 # Estado del Proyecto 01
 
+## Estado vigente — 2026-12-05 · Refinamiento editorial v3 ES/EN
+
+Implementadas dos copias independientes, española e inglesa, con Product Intelligence, navegación sin números, etiquetas comerciales y tipografía Space Grotesk / Switzer. Cinco columnas de presentación y tres guardas técnicas ampliadas; cálculos financieros, claves, relaciones y fuentes conservados. 28/28 contrastes DAX en cada edición: 16 históricos y 12 de etiquetas/cobertura. Nueve pruebas editoriales y 13 históricas del dashboard aprobadas durante la iteración.
+
+Se comprobaron Anillos/Rings y Restablecer/Reset filters en ambas ediciones, navegación y las tres páginas reales. Las exportaciones nativas confirmaron las cinco familias/variantes tipográficas configuradas; no basta la inspección del JSON. Se corrigieron sustitución por caché, transparencia predeterminada del botón y recorte de Postventa. Pendientes: aceptación estética, entorno consumidor inglés (controles nativos de Desktop siguen en español), resolución y refresco de interfaz. No se afirma resuelto V16: persiste el bloqueo previo de privacidad del refresco Desktop. DE y EDA conservan su cierre. [Detalle, comandos y límites](BI_EDITORIAL_V3.md).
+
 ## Estado vigente — 2026-12-04 · Complementos Fjord / musgo aplicados
 
 Variante nueva `Aurelia_dashboard_PLATHEL_v2_fjord`: Fjord #3E5862 y musgo #657B56 autorizados expresamente por la propietaria; Deep Rock conserva la mayor jerarquía y Mineral / Mar predomina. Generador y tema actualizados; 13 pruebas aprobadas, incluidas cuatro de color/contraste. Las tres páginas fueron inspeccionadas en Desktop y la navegación entre ellas comprobada. Pestaña activa informativa para evitar la atenuación de botones hacia su propia página.

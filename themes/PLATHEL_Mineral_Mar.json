@@ -8,9 +8,9 @@
   "neutral": "#5F5D5C",
   "bad": "#6B3037",
   "textClasses": {
-    "label": {"fontFace": "Segoe UI", "fontSize": 13, "color": "#404245"},
-    "callout": {"fontFace": "Segoe UI", "fontSize": 36, "color": "#141616"},
-    "title": {"fontFace": "Segoe UI", "fontSize": 16, "color": "#141616"},
-    "header": {"fontFace": "Segoe UI", "fontSize": 16, "color": "#141616"}
+    "label": {"fontFace": "Switzer", "fontSize": 13, "color": "#404245"},
+    "callout": {"fontFace": "Space Grotesk", "fontSize": 36, "color": "#141616"},
+    "title": {"fontFace": "Space Grotesk", "fontSize": 16, "color": "#141616"},
+    "header": {"fontFace": "Space Grotesk", "fontSize": 16, "color": "#141616"}
   }
 }

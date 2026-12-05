@@ -1,5 +1,7 @@
 # Aurelia — dashboard PLATHEL v2
 
+**Versión histórica conservada.** El refinamiento vigente está en [BI editorial v3](BI_EDITORIAL_V3.md): dos ediciones independientes, etiquetas comerciales, Space Grotesk/Switzer y guardas ampliadas de presentación. Este documento conserva las decisiones y evidencias de v2.
+
 Fecha: 2026-12-03. Demostración exclusivamente sintética. Implementación de presentación; no modifica Data Engineering, EDA ni la lógica del modelo semántico. La aceptación estética de la propietaria permanece pendiente. No se genera todavía el informe ejecutivo final de BI.
 
 ## Actualización cromática — 2026-12-04
