@@ -1,5 +1,11 @@
 # Estado del Proyecto 01
 
+## Entregable Word — 2026-12-05
+
+Preparada edición corporativa DOCX nativa y PDF exportado por Microsoft Word 16.0, 12 páginas inspeccionadas visualmente. Texto/tablas editables; tres capturas reales; wordmark SVG original incorporado íntegro. Se reutiliza la evidencia de cierre ya ejecutada (9 tablas, 8 relaciones, 28 contrastes incluidos los 16 históricos, V14 y persistencia); no se repitió ni amplió su aceptación. V16 sigue parcial por privacidad tras reapertura. [Edición, comandos y limitaciones de renderizado](BI_DELIVERABLE.md#edición-word-editable--2026-12-05).
+
+Sin cambios en DE, EDA, dashboard o datos. La edición anterior queda conservada; DOCX, PDF, recursos y QA siguen privados. Se versionan solo generador y documentación. Próximo paso técnico sigue siendo resolver y comprobar V16, sin ML.
+
 ## Vigente — 2026-12-05: aceptación acotada Analytics & BI
 
 Propietaria confirma aprobación estética del dashboard editorial v3. EDA conserva su cierre; BI se acepta para consulta/interacción del snapshot sintético, **sin cierre operativo integral**. Nueva sesión española: nueve tablas, ocho relaciones y 28/28 contrastes DAX correctos, incluidos los 16 históricos. V14 confirmada por la propietaria y repetida en UI; navegación, filtros Anillos/Recibida, reset, guardar/cerrar/reabrir comprobados. Un refresco en sesión previa completó; el posterior a reapertura falló por privacidad en FactDevolucion/Final, con siete consultas bloqueadas. V16 continúa parcial, sin desactivar privacidad.

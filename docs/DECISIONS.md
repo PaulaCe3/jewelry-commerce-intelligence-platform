@@ -1,5 +1,12 @@
 # Decisiones del proyecto
 
+## 2026-12-05 — Edición corporativa Word editable
+
+- Decisión: producir un DOCX nativo y su PDF en una edición independiente, reutilizando el contenido revisado y las capturas del informe BI anterior. No reemplazar texto/tablas por imágenes de página ni modificar el dashboard.
+- Motivo: la propietaria solicita Word como entregable editable. La aceptación técnica previa se mantiene acotada; no se repiten auditorías ni se declara V16 resuelta.
+- Implementación: python-docx y recursos locales; apertura de solo lectura y exportación con Word 16.0. Space Grotesk conserva su nombre público con alias interno verificado del mismo archivo; Switzer se presenta mediante glifos rasterizados en el PDF nativo, con texto auxiliar invisible para búsqueda. No es sustitución visual por Calibri ni incrustación vectorial de Switzer. Se documenta la limitación.
+- Consecuencias: 12 páginas revisadas; edición previa y archivos protegidos intactos. Commit/push autorizados para generador y documentación; DOCX, PDF, imágenes, fuentes y datos excluidos. [Guía](BI_DELIVERABLE.md#edición-word-editable--2026-12-05).
+
 ## 2026-12-05 — Aceptación acotada y entregable Analytics & BI
 
 - Decisión: registrar aprobación estética de la propietaria para editorial v3, mantener EDA cerrado y aceptar BI solo para consulta/interacción del snapshot local comprobado. Se autoriza commit y push de documentación/generador, sin datos ni recursos privados.
