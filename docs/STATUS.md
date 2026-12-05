@@ -1,6 +1,12 @@
 # Estado del Proyecto 01
 
-## Estado vigente — 2026-12-05 · Refinamiento editorial v3 ES/EN
+## Vigente — 2026-12-05: aceptación acotada Analytics & BI
+
+Propietaria confirma aprobación estética del dashboard editorial v3. EDA conserva su cierre; BI se acepta para consulta/interacción del snapshot sintético, **sin cierre operativo integral**. Nueva sesión española: nueve tablas, ocho relaciones y 28/28 contrastes DAX correctos, incluidos los 16 históricos. V14 confirmada por la propietaria y repetida en UI; navegación, filtros Anillos/Recibida, reset, guardar/cerrar/reabrir comprobados. Un refresco en sesión previa completó; el posterior a reapertura falló por privacidad en FactDevolucion/Final, con siete consultas bloqueadas. V16 continúa parcial, sin desactivar privacidad.
+
+[Acta](BI_ACCEPTANCE.md), [registro ejecutado](BI_CLOSURE_VALIDATION.md), [entregable corporativo](BI_DELIVERABLE.md). PDF de 12 páginas y HTML editable en ENTREGABLES, privados, sin sobrescribir DE ni versiones anteriores. Código/pruebas DE y EDA intactos; no se verificó el hash de la base REES46 retenida. Próximo paso: corrección funcional acotada del refresco y ciclo completo V16; no ML ni otra auditoría general.
+
+## Antecedente — 2026-12-05 · Implementación editorial v3 ES/EN
 
 Implementadas dos copias independientes, española e inglesa, con Product Intelligence, navegación sin números, etiquetas comerciales y tipografía Space Grotesk / Switzer. Cinco columnas de presentación y tres guardas técnicas ampliadas; cálculos financieros, claves, relaciones y fuentes conservados. 28/28 contrastes DAX en cada edición: 16 históricos y 12 de etiquetas/cobertura. Nueve pruebas editoriales y 13 históricas del dashboard aprobadas durante la iteración.
 

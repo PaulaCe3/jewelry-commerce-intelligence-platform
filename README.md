@@ -2,6 +2,8 @@
 
 **Proyecto 01 del portfolio profesional de PLATHEL.** Caso de consultoría de datos para **Aurelia Jewelry**, una empresa ficticia de joyería.
 
+**Aceptación Analytics & BI — 05/12/2026:** EDA cerrado; dashboard editorial v3 aprobado estéticamente por la propietaria y aceptado para consulta del snapshot local. Nueve tablas, ocho relaciones y 28 contrastes DAX comprobados después de reabrir (incluyen los 16 históricos). V14 y navegación/restablecimiento comprobados. **V16 sigue parcial:** guardar/reabrir funciona; actualizar después de reabrir falla por privacidad de Power Query. No se declara cierre operativo integral. [Acta](docs/BI_ACCEPTANCE.md), [registro de validaciones](docs/BI_CLOSURE_VALIDATION.md) y [entregable corporativo de 12 páginas](docs/BI_DELIVERABLE.md). Datos, PDF, capturas y fuentes privadas excluidos de Git.
+
 **BI editorial v3 — 05/12/2026:** copias española e inglesa independientes, etiquetas comerciales sin códigos visibles, Space Grotesk y Switzer verificadas en renderizado nativo, barras horizontales y restablecimiento comprobado. 28/28 contrastes DAX por edición (16 históricos + 12 de etiquetas/cobertura), nueve pruebas editoriales y 13 de regresión del dashboard. Relaciones, claves y cálculos financieros preservados; cinco columnas de presentación y tres guardas técnicas ampliadas. No se declara cerrado BI: V16 sigue parcial por privacidad y la interfaz nativa depende del idioma de Desktop. [Ejecución, evidencias y límites](docs/BI_EDITORIAL_V3.md).
 
 **Sistema cromático BI — 04/12/2026:** Fjord Blue `#3E5862` para navegación activa e información financiera, musgo `#657B56` para completados y acentos orgánicos, con Mineral / Mar predominante. Variante local independiente `Aurelia_dashboard_PLATHEL_v2_fjord`, tema reutilizable actualizado y 13 pruebas aprobadas. Modelo intacto; V16 continúa parcial por privacidad de Power Query. [Aplicación, contraste y verificaciones](docs/BI_DASHBOARD_PLATHEL.md).
@@ -106,7 +108,7 @@ La fuente analizada es REES46 Jewelry Store Purchase History. Referencias primar
 
 Siguen pendientes el encabezado oficial de la edición, la unidad física y clave de línea comercial, el papel de ciertos códigos, la moneda, precio unitario frente a importe, persistencia de identidad y causa de las repeticiones. La fuente declara un producto comprado por fila y agrupación por order_id; no confirma sus posiciones locales, cantidad ni pago. La aprobación del pipeline es estructural y no resuelve esos puntos.
 
-La capa SQLite REES46 incluye únicamente SQL técnico de evidencia. La línea Aurelia incorpora un modelo dimensional mínimo exclusivamente sintético. No hay dashboards, modelo comercial REES46, API ni modelos de Machine Learning implementados. En REES46 sigue pendiente obtener evidencia primaria para resolver las preguntas semánticas; no convertir hipótesis en KPIs de ventas, clientes, rentabilidad o RFM. En Aurelia corresponde la aceptación funcional de la orquestación y del consumo sintético documentados abajo.
+La capa SQLite REES46 incluye únicamente SQL técnico de evidencia; no hay modelo comercial REES46. Aurelia incorpora Warehouse y dashboard exclusivamente sintéticos, con la aceptación acotada indicada arriba. No hay API ni modelos de Machine Learning. En REES46 sigue pendiente obtener evidencia primaria para resolver las preguntas semánticas; no convertir hipótesis en KPIs de ventas, clientes, rentabilidad o RFM.
 
 ## Derechos y portfolio
 
@@ -124,9 +126,9 @@ python -B -m src.aurelia.pipeline verify --output data/aurelia/runs/seed42-order
 python -B tests/run_aurelia_pipeline_suite.py
 ```
 
-Sin datasets privados ni dependencias adicionales. Repetición idéntica: unchanged; otro contenido exige destino nuevo. Artefactos excluidos de Git. No hay dashboards ni importación Power BI ejecutada. Data Engineering sigue abierto.
+Sin datasets privados ni dependencias adicionales. Repetición idéntica: unchanged; otro contenido exige destino nuevo. Artefactos excluidos de Git. Data Engineering v1 conserva su [cierre aceptado](docs/DE_ACCEPTANCE.md); el consumo Power BI posterior tiene su propia aceptación y límites.
 
-## Continuidad analítica — 2026-12-02
+## Continuidad analítica — antecedente del 2026-12-02
 
 EDA v1 cerrado y aceptado dentro del alcance sintético probado: [acta](docs/EDA_ACCEPTANCE.md). Preparado el [modelo semántico Power BI](docs/BI_SEMANTIC_MODEL.md), con diagrama, tablas, relaciones y matriz de filtros; [catálogo DAX](docs/BI_MEASURES.md), [validación](docs/BI_VALIDATION.md) y [guía Desktop](docs/BI_IMPLEMENTATION.md).
 

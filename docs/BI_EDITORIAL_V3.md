@@ -1,5 +1,7 @@
 # Aurelia — refinamiento editorial v3
 
+**Aceptación posterior, 2026-12-05:** la propietaria aprobó estéticamente esta versión. [Acta](BI_ACCEPTANCE.md): snapshot local aceptado; V14 y persistencia/reapertura comprobadas. V16 sigue parcial por fallo de actualización tras reapertura. Las menciones a aceptación estética pendiente de la narración de implementación siguiente quedan como antecedente histórico.
+
 Actualización: 2026-12-05. Demostración sintética original de PLATHEL. Conserva la dirección Mineral / Mar, Fjord Blue y musgo; no sustituye ni sobrescribe las versiones anteriores. No implica aceptación estética final, cierre de BI ni resolución del refresco Desktop pendiente.
 
 ## Ediciones y reproducción

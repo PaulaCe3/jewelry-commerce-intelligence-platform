@@ -1,5 +1,12 @@
 # Decisiones del proyecto
 
+## 2026-12-05 — Aceptación acotada y entregable Analytics & BI
+
+- Decisión: registrar aprobación estética de la propietaria para editorial v3, mantener EDA cerrado y aceptar BI solo para consulta/interacción del snapshot local comprobado. Se autoriza commit y push de documentación/generador, sin datos ni recursos privados.
+- Motivo: 28 contrastes coinciden en sesión reabierta, con metadatos 9/8 y V14/interacción comprobados. El refresco tras reapertura falló por privacidad, aunque un intento anterior en la sesión previa completó. No es defendible declarar refresco reproducible ni cierre operativo integral.
+- Alternativa descartada: cerrar V16 por los totales conservados o desactivar privacidad. Se preservan consultas, relaciones, diseño y medidas aprobadas.
+- Consecuencia: informe corporativo de 12 páginas con capturas nativas y fuente HTML editable; DE/EDA y entregables previos intactos. V16 queda como siguiente corrección funcional concreta. [Acta](BI_ACCEPTANCE.md) y [validaciones](BI_CLOSURE_VALIDATION.md). ML no iniciado.
+
 ## 2026-12-05 — Refinamiento editorial bilingüe v3
 
 Se implementan copias ES/EN separadas, sin sobrescribir Fjord ni versiones anteriores. Etiquetas calculadas unívocas conservan claves y relaciones; se amplían tres guardas técnicas para reconocer filtros sobre etiquetas, sin modificar los cálculos de las 21 medidas públicas. Se mantienen nueve tablas, ocho relaciones y 30 medidas. No se atribuyen pagos/reembolsos a productos. El marcador de catálogo desconocido se exige ausente mediante DAX.

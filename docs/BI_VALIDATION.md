@@ -1,5 +1,7 @@
 # Validación del modelo semántico — Aurelia sintética
 
+**Actualización 2026-12-05:** [acta de aceptación acotada](BI_ACCEPTANCE.md) y [registro nuevo](BI_CLOSURE_VALIDATION.md). V14 confirmada por la propietaria y comprobada en UI; persistencia/reapertura aprobadas; actualización normal tras reapertura NO APROBADA por privacidad. Los estados pendientes de las tablas siguientes corresponden al registro histórico del 02/12, no reemplazan la evidencia posterior.
+
 Fecha: 2026-12-02. **Referencia comprobada y modelo implementado/procesado en motor Power BI.** [Evidencia ejecutada](BI_RUNTIME_VALIDATION.md): 16 contrastes DAX coincidentes; V01–V13 y V15 aprobados en motor, V14/V16 parciales. No confundir estos resultados con guardar/reabrir o interactuar por UI en Desktop.
 
 ## Evidencia y reproducción
