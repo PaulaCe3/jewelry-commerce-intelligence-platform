@@ -1,5 +1,9 @@
 # Estado del Proyecto 01
 
+## Data Science Aurelia
+
+Ejecutadas tres líneas independientes con simulación v1. La demanda mostró mejoras dependientes de categoría y semilla. Los perfiles presentaron estructura reproducible en la simulación. El riesgo mejoró el ranking sin reducir el costo ilustrativo de alertas. [Métodos, resultados y límites](AURELIA_DS.md).
+
 ## Vigente — 2026-12-22: V16 cerrado en Power BI Desktop
 
 V16 **APROBADO** para Desktop local. En una copia privada independiente se consolidaron las seis lecturas CSV bajo `srcAurelia` y una única frontera `Folder.Contents`; no se desactivó ni relajó privacidad. Se ejecutaron actualización, guardado, cierre, reapertura y segunda actualización sin `Formula.Firewall`. La sesión reabierta superó metadatos y 28/28 contrastes DAX; siete hashes de entradas permanecieron iguales.
