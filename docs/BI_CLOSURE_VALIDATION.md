@@ -2,6 +2,8 @@
 
 Fecha: 2026-12-05. Caso exclusivamente sintético. Este registro complementa, sin reescribir, la evidencia histórica de [BI_VALIDATION](BI_VALIDATION.md).
 
+> Actualización 2026-12-22: V16 quedó aprobado en una copia independiente mediante una única frontera `Folder.Contents`, con privacidad activa, ciclo completo tras reapertura y 28/28 contrastes DAX. Véase [BI_V16_CLOSURE.md](BI_V16_CLOSURE.md). La matriz siguiente conserva el resultado histórico del 05/12.
+
 ## Ejecución nueva
 
 Sesión española reabierta desde el PBIP v3 guardado. Resultado: metadata_pass=true, dax_pass=28, dax_cases=28. El control de metadatos verifica las nueve tablas, ocho relaciones activas unidireccionales, calendario y 30 medidas. Todas las particiones observadas estaban Ready. Los 16 casos históricos están incluidos en los 28: no son 44 ejecuciones distintas.

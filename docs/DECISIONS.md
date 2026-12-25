@@ -1,5 +1,11 @@
 # Decisiones del proyecto
 
+## 2026-12-22 — Frontera única de origen para V16
+
+- Decisión: mantener privacidad activa y resolver el firewall de Power Query mediante una sola fuente `Folder.Contents`, con seis binarios seleccionados por nombre detrás de `srcAurelia`.
+- Motivo: seis consultas `File.Contents` independientes podían actualizar en memoria, pero volvían a bloquear siete consultas después de guardar y reabrir. Una frontera común conserva el aislamiento sin ignorar privacidad.
+- Consecuencia: V16 Desktop local queda aprobado tras actualización, guardado, cierre, reapertura, segunda actualización, 28/28 contrastes DAX y hashes estables. Solo cambian expresiones M y orden de consultas en una copia privada; reporte, modelo de negocio y entregables quedan preservados. [Evidencia](BI_V16_CLOSURE.md).
+
 ## 2026-12-05 — Edición corporativa Word editable
 
 - Decisión: producir un DOCX nativo y su PDF en una edición independiente, reutilizando el contenido revisado y las capturas del informe BI anterior. No reemplazar texto/tablas por imágenes de página ni modificar el dashboard.

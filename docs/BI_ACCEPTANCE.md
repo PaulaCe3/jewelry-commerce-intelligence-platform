@@ -2,6 +2,8 @@
 
 Fecha: 2026-12-05. Aurelia Jewelry es una empresa ficticia; todos los importes y operaciones son sintéticos.
 
+> Actualización 2026-12-22: la condición V16 registrada en esta acta quedó resuelta y aprobada para Power BI Desktop local, sin desactivar privacidad. El detalle ejecutado y sus límites están en [BI_V16_CLOSURE.md](BI_V16_CLOSURE.md); el resto de esta acta conserva la evidencia histórica del 05/12.
+
 ## Dictamen y alcance
 
 **ACEPTADO CON CONDICIONES para consulta e interacción del snapshot local validado. El cierre operativo integral de BI continúa pendiente de V16.** No se declara que la actualización normal sea reproducible después de reabrir Desktop.

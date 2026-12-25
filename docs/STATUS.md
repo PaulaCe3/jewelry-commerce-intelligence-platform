@@ -1,5 +1,11 @@
 # Estado del Proyecto 01
 
+## Vigente — 2026-12-22: V16 cerrado en Power BI Desktop
+
+V16 **APROBADO** para Desktop local. En una copia privada independiente se consolidaron las seis lecturas CSV bajo `srcAurelia` y una única frontera `Folder.Contents`; no se desactivó ni relajó privacidad. Se ejecutaron actualización, guardado, cierre, reapertura y segunda actualización sin `Formula.Firewall`. La sesión reabierta superó metadatos y 28/28 contrastes DAX; siete hashes de entradas permanecieron iguales.
+
+Los hashes del reporte coinciden con editorial v3 y la definición semántica fuera de las expresiones M y el orden de consultas permanece idéntica. Dashboard aprobado, DE, EDA, datos y entregables corporativos no se modificaron. Evidencia privada excluida en `data/aurelia/bi/Aurelia_editorial_v3_es_v16_final/qa`; reproducción y límites en [BI_V16_CLOSURE.md](BI_V16_CLOSURE.md). Power BI Service, gateway y refresco programado quedan fuera de este dictamen.
+
 ## Entregable Word — 2026-12-05
 
 Preparada edición corporativa DOCX nativa y PDF exportado por Microsoft Word 16.0, 12 páginas inspeccionadas visualmente. Texto/tablas editables; tres capturas reales; wordmark SVG original incorporado íntegro. Se reutiliza la evidencia de cierre ya ejecutada (9 tablas, 8 relaciones, 28 contrastes incluidos los 16 históricos, V14 y persistencia); no se repitió ni amplió su aceptación. V16 sigue parcial por privacidad tras reapertura. [Edición, comandos y limitaciones de renderizado](BI_DELIVERABLE.md#edición-word-editable--2026-12-05).

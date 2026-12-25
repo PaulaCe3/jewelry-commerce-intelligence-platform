@@ -2,6 +2,8 @@
 
 **Proyecto 01 del portfolio profesional de PLATHEL.** Caso de consultoría de datos para **Aurelia Jewelry**, una empresa ficticia de joyería.
 
+**Cierre V16 — 22/12/2026:** actualización local de Power BI Desktop aprobada después de guardar, cerrar y reabrir. La solución usa una única frontera `Folder.Contents` para las seis fuentes binarias, sin desactivar privacidad. Metadatos correctos, 28/28 contrastes DAX y siete hashes de entradas coincidentes; reporte aprobado y entregables corporativos intactos. [Evidencia y alcance](docs/BI_V16_CLOSURE.md).
+
 **Entregable Word — 05/12/2026:** edición DOCX nativa editable y PDF correspondiente de 12 páginas, exportado por Word y revisado página por página. Conserva capturas reales y evidencia de la aceptación acotada; V16 continúa pendiente. [Archivos, reproducción y límites tipográficos](docs/BI_DELIVERABLE.md#edición-word-editable--2026-12-05). Documentos y recursos privados permanecen excluidos de Git.
 
 **Aceptación Analytics & BI — 05/12/2026:** EDA cerrado; dashboard editorial v3 aprobado estéticamente por la propietaria y aceptado para consulta del snapshot local. Nueve tablas, ocho relaciones y 28 contrastes DAX comprobados después de reabrir (incluyen los 16 históricos). V14 y navegación/restablecimiento comprobados. **V16 sigue parcial:** guardar/reabrir funciona; actualizar después de reabrir falla por privacidad de Power Query. No se declara cierre operativo integral. [Acta](docs/BI_ACCEPTANCE.md), [registro de validaciones](docs/BI_CLOSURE_VALIDATION.md) y [entregable corporativo de 12 páginas](docs/BI_DELIVERABLE.md). Datos, PDF, capturas y fuentes privadas excluidos de Git.

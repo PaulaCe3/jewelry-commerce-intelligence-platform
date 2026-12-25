@@ -141,7 +141,8 @@ $s.Disconnect()
     expected_edges|={(f,'product_code','DimProducto','product_code') for f in ['FactArticulo','FactDevolucion']}
     assert edges==expected_edges
     assert data['calendarCategory']=='Time' and data['calendarKey'] is True
-    assert set(data['expressions'])=={'pExportFolder','fnRead','stgOrders','stgItems','stgProducts','stgPayments','stgReturns','stgRefunds'}
+    base_expressions={'pExportFolder','fnRead','stgOrders','stgItems','stgProducts','stgPayments','stgReturns','stgRefunds'}
+    assert set(data['expressions']) in (base_expressions,base_expressions|{'srcAurelia'})
     assert data['rowCounts']=={'DimPedido':30,'FactPedido':30,'FactArticulo':70,'FactPago':35,'FactDevolucion':5,'FactReembolso':7,'DimProducto':3,'DimFechaPedido':365,'Medidas':1},data['rowCounts']
     def equal(a,b):
         if a is None or b is None:return a is b
