@@ -4,6 +4,8 @@
 
 Evaluación sintética reservada ejecutada. El pronóstico armónico superó el criterio agregado; los perfiles no alcanzaron persistencia temporal y la logística no redujo costo 4:1. Cinco pruebas específicas aprobadas. [Resultados y reproducción](AURELIA_DS_V2.md).
 
+Cierre documental privado en `data/aurelia/ds/v2/Cierre_documental`: manual ampliado, tres Word paginados y exportados desde Word, y presentación de portfolio en HTML y PDF. El índice local identifica las ediciones finales.
+
 ## Data Science Aurelia
 
 Ejecutadas tres líneas independientes con simulación v1. La demanda mostró mejoras dependientes de categoría y semilla. Los perfiles presentaron estructura reproducible en la simulación. El riesgo mejoró el ranking sin reducir el costo ilustrativo de alertas. [Métodos, resultados y límites](AURELIA_DS.md).
