@@ -2,19 +2,34 @@
 
 **Proyecto 01 del portfolio profesional de PLATHEL.** Caso de consultoría de datos para **Aurelia Jewelry**, una empresa ficticia de joyería.
 
+## Estado vigente — 25/12/2026
+
+Aurelia Jewelry se completó como **demostración sintética de consultoría** de PLATHEL. La información no representa la actividad de una empresa real ni avala un despliegue comercial.
+
+| Etapa | Dictamen y evidencia |
+|---|---|
+| Data Engineering v1 y ajustes v2 | **Aceptados:** contratos, arquitectura dimensional con hechos separados, reglas de calidad, conciliación y cargas reproducibles. [Aceptación](docs/DE_ACCEPTANCE.md) · [Warehouse v2](docs/AURELIA_DW_V2.md) · [Orquestación](docs/AURELIA_PIPELINE.md). |
+| Data Analytics | **EDA aceptado:** indicadores y composición de pedidos y productos, con límites explícitos. [Aceptación](docs/EDA_ACCEPTANCE.md) · [Método](docs/AURELIA_EDA.md). |
+| Business Intelligence | **V16 aprobado en Power BI Desktop local:** nueve tablas, ocho relaciones, 28/28 contrastes DAX, guardado, reapertura y actualización con privacidad activa. [Cierre V16](docs/BI_V16_CLOSURE.md) · [Modelo semántico](docs/BI_SEMANTIC_MODEL.md). No se validaron Service, gateway ni actualización programada. |
+| Data Science v2 | **Estudio sintético cerrado:** el pronóstico redujo el error medio en 25,5 % y 31,1 % en las dos evaluaciones base. Los perfiles no cumplieron la estabilidad temporal y el modelo de cancelación no demostró utilidad operativa a costo 4:1. [Protocolo](docs/AURELIA_DS_V2_PROTOCOL.md) · [Métodos y resultados](docs/AURELIA_DS_V2.md). No hay modelos desplegados ni validación empresarial real. |
+
+El caso integra tres niveles: datos confiables, información para decisiones y evaluación predictiva. La muestra operativa (30 pedidos; USD 920 capturados, USD 14 reembolsados y USD 906 de saldo neto capturado) y la simulación longitudinal de Data Science se mantienen separadas. Los importes son sintéticos, no ingresos contables ni beneficios. Se preserva la línea REES46 como investigación estructural independiente; sus límites semánticos no se resuelven con Aurelia.
+
+## Antecedentes de BI — registro histórico
+
+Los estados siguientes describen entregas fechadas; los pendientes históricos de V14 y V16 no sustituyen el estado vigente indicado arriba.
+
 **Cierre V16 — 22/12/2026:** actualización local de Power BI Desktop aprobada después de guardar, cerrar y reabrir. La solución usa una única frontera `Folder.Contents` para las seis fuentes binarias, sin desactivar privacidad. Metadatos correctos, 28/28 contrastes DAX y siete hashes de entradas coincidentes; reporte aprobado y entregables corporativos intactos. [Evidencia y alcance](docs/BI_V16_CLOSURE.md).
 
-**Entregable Word — 05/12/2026:** edición DOCX nativa editable y PDF correspondiente de 12 páginas, exportado por Word y revisado página por página. Conserva capturas reales y evidencia de la aceptación acotada; V16 continúa pendiente. [Archivos, reproducción y límites tipográficos](docs/BI_DELIVERABLE.md#edición-word-editable--2026-12-05). Documentos y recursos privados permanecen excluidos de Git.
+**Entregable Word (histórico) — 05/12/2026:** edición DOCX nativa editable y PDF correspondiente de 12 páginas, exportado por Word y revisado página por página. Conserva capturas reales y evidencia de la aceptación acotada; V16 continúa pendiente. [Archivos, reproducción y límites tipográficos](docs/BI_DELIVERABLE.md#edición-word-editable--2026-12-05). Documentos y recursos privados permanecen excluidos de Git.
 
-**Aceptación Analytics & BI — 05/12/2026:** EDA cerrado; dashboard editorial v3 aprobado estéticamente por la propietaria y aceptado para consulta del snapshot local. Nueve tablas, ocho relaciones y 28 contrastes DAX comprobados después de reabrir (incluyen los 16 históricos). V14 y navegación/restablecimiento comprobados. **V16 sigue parcial:** guardar/reabrir funciona; actualizar después de reabrir falla por privacidad de Power Query. No se declara cierre operativo integral. [Acta](docs/BI_ACCEPTANCE.md), [registro de validaciones](docs/BI_CLOSURE_VALIDATION.md) y [entregable corporativo de 12 páginas](docs/BI_DELIVERABLE.md). Datos, PDF, capturas y fuentes privadas excluidos de Git.
+**Aceptación Analytics & BI (histórico) — 05/12/2026:** EDA cerrado; dashboard editorial v3 aprobado estéticamente por la propietaria y aceptado para consulta del snapshot local. Nueve tablas, ocho relaciones y 28 contrastes DAX comprobados después de reabrir (incluyen los 16 históricos). V14 y navegación/restablecimiento comprobados. **V16 sigue parcial:** guardar/reabrir funciona; actualizar después de reabrir falla por privacidad de Power Query. No se declara cierre operativo integral. [Acta](docs/BI_ACCEPTANCE.md), [registro de validaciones](docs/BI_CLOSURE_VALIDATION.md) y [entregable corporativo de 12 páginas](docs/BI_DELIVERABLE.md). Datos, PDF, capturas y fuentes privadas excluidos de Git.
 
-**BI editorial v3 — 05/12/2026:** copias española e inglesa independientes, etiquetas comerciales sin códigos visibles, Space Grotesk y Switzer verificadas en renderizado nativo, barras horizontales y restablecimiento comprobado. 28/28 contrastes DAX por edición (16 históricos + 12 de etiquetas/cobertura), nueve pruebas editoriales y 13 de regresión del dashboard. Relaciones, claves y cálculos financieros preservados; cinco columnas de presentación y tres guardas técnicas ampliadas. No se declara cerrado BI: V16 sigue parcial por privacidad y la interfaz nativa depende del idioma de Desktop. [Ejecución, evidencias y límites](docs/BI_EDITORIAL_V3.md).
+**BI editorial v3 (histórico) — 05/12/2026:** copias española e inglesa independientes, etiquetas comerciales sin códigos visibles, Space Grotesk y Switzer verificadas en renderizado nativo, barras horizontales y restablecimiento comprobado. 28/28 contrastes DAX por edición (16 históricos + 12 de etiquetas/cobertura), nueve pruebas editoriales y 13 de regresión del dashboard. Relaciones, claves y cálculos financieros preservados; cinco columnas de presentación y tres guardas técnicas ampliadas. No se declara cerrado BI: V16 sigue parcial por privacidad y la interfaz nativa depende del idioma de Desktop. [Ejecución, evidencias y límites](docs/BI_EDITORIAL_V3.md).
 
-**Sistema cromático BI — 04/12/2026:** Fjord Blue `#3E5862` para navegación activa e información financiera, musgo `#657B56` para completados y acentos orgánicos, con Mineral / Mar predominante. Variante local independiente `Aurelia_dashboard_PLATHEL_v2_fjord`, tema reutilizable actualizado y 13 pruebas aprobadas. Modelo intacto; V16 continúa parcial por privacidad de Power Query. [Aplicación, contraste y verificaciones](docs/BI_DASHBOARD_PLATHEL.md).
+**Sistema cromático BI (histórico) — 04/12/2026:** Fjord Blue `#3E5862` para navegación activa e información financiera, musgo `#657B56` para completados y acentos orgánicos (excepción visual histórica de BI; no generalizable a nuevos entregables), con Mineral / Mar predominante. Variante local independiente `Aurelia_dashboard_PLATHEL_v2_fjord`, tema reutilizable actualizado y 13 pruebas aprobadas. Modelo intacto; V16 continúa parcial por privacidad de Power Query. [Aplicación, contraste y verificaciones](docs/BI_DASHBOARD_PLATHEL.md).
 
-**Avance BI — 03/12/2026:** dashboard PLATHEL v2 de tres páginas en copia local independiente, tema Mineral / Mar reutilizable y generador reproducible. Nueve pruebas nuevas y 16 contrastes DAX aprobados; navegación y restablecimiento comprobados en Desktop. V14 confirmada por la propietaria. V16 parcial: guardado/reapertura comprobados, actualización de Desktop bloqueada por privacidad de Power Query. No se declara aceptación BI final. Data Engineering v1 y EDA v1 conservan su cierre aceptado. [Diseño, ejecución, evidencias y limitaciones](docs/BI_DASHBOARD_PLATHEL.md).
-
-El proyecto demuestra cómo auditar una fuente de comercio electrónico, conservar su trazabilidad y resolver incertidumbres antes de construir métricas de negocio. El trabajo actual se centra en ingeniería y calidad de datos; sigue en desarrollo.
+**Avance BI (histórico) — 03/12/2026:** dashboard PLATHEL v2 de tres páginas en copia local independiente, tema Mineral / Mar reutilizable y generador reproducible. Nueve pruebas nuevas y 16 contrastes DAX aprobados; navegación y restablecimiento comprobados en Desktop. V14 confirmada por la propietaria. V16 parcial: guardado/reapertura comprobados, actualización de Desktop bloqueada por privacidad de Power Query. No se declara aceptación BI final. Data Engineering v1 y EDA v1 conservan su cierre aceptado. [Diseño, ejecución, evidencias y limitaciones](docs/BI_DASHBOARD_PLATHEL.md).
 
 ## Línea REES46 — estado del proyecto
 
@@ -43,7 +58,7 @@ Ejecución completa, contratos, límites y conciliación en [AURELIA_DW.md](docs
 
 La versión aditiva v2 incorpora devoluciones físicas y reembolsos financieros separados, límites acumulados y saldos exclusivamente sintéticos, sin modificar v1 ni migrar sus bases. Contratos, comandos y pruebas en [AURELIA_DW_V2.md](docs/AURELIA_DW_V2.md). Se ejecuta con `python -B -m src.aurelia.v2`; pruebas con `python -B tests/run_aurelia_v2_suite.py`.
 
-## Capacidades demostradas
+## Capacidades demostradas en REES46
 
 - Auditoría reproducible de estructura, vacíos, duplicados, fechas y relaciones entre identificadores candidatos.
 - Lectura secuencial con biblioteca estándar de Python, conservación del texto y trazabilidad por hash y línea de origen.
@@ -52,7 +67,7 @@ La versión aditiva v2 incorpora devoluciones físicas y reembolsos financieros 
 - Verificación independiente de registros y reportes, más medición documentada de tiempo y memoria.
 - Diccionario preliminar, matriz de viabilidad y modelo conceptual sin anticipar conclusiones comerciales.
 
-## Ejecución sin dataset
+## Ejecución REES46 sin dataset
 
 Requisito: Python 3.11 o superior. Esta fase usa exclusivamente biblioteca estándar; no requiere instalar dependencias, un entorno virtual ni el paquete del proyecto.
 
@@ -108,11 +123,11 @@ La fuente analizada es REES46 Jewelry Store Purchase History. Referencias primar
 
 **Este repositorio no distribuye datasets, registros individuales, muestras de clientes ni datos procesados de REES46.** Los informes conservan esquema, metodología y resultados agregados de calidad. Aurelia Jewelry es ficticia y no posee los datos; no se afirma relación comercial con la tienda original, REES46 o Kaggle.
 
-## Limitaciones actuales y próximos pasos
+## Limitaciones actuales de REES46 y próximos pasos
 
 Siguen pendientes el encabezado oficial de la edición, la unidad física y clave de línea comercial, el papel de ciertos códigos, la moneda, precio unitario frente a importe, persistencia de identidad y causa de las repeticiones. La fuente declara un producto comprado por fila y agrupación por order_id; no confirma sus posiciones locales, cantidad ni pago. La aprobación del pipeline es estructural y no resuelve esos puntos.
 
-La capa SQLite REES46 incluye únicamente SQL técnico de evidencia; no hay modelo comercial REES46. Aurelia incorpora Warehouse y dashboard exclusivamente sintéticos, con la aceptación acotada indicada arriba. No hay API ni modelos de Machine Learning. En REES46 sigue pendiente obtener evidencia primaria para resolver las preguntas semánticas; no convertir hipótesis en KPIs de ventas, clientes, rentabilidad o RFM.
+La capa SQLite REES46 incluye únicamente SQL técnico de evidencia; no hay modelo comercial REES46. Aurelia incorpora Warehouse, dashboard y experimentos de Machine Learning exclusivamente sintéticos, con los dictámenes indicados en el estado vigente. No hay API ni despliegue de modelos en producción. En REES46 sigue pendiente obtener evidencia primaria para resolver las preguntas semánticas; no convertir hipótesis en KPIs de ventas, clientes, rentabilidad o RFM.
 
 ## Derechos y portfolio
 
@@ -136,6 +151,6 @@ Sin datasets privados ni dependencias adicionales. Repetición idéntica: unchan
 
 EDA v1 cerrado y aceptado dentro del alcance sintético probado: [acta](docs/EDA_ACCEPTANCE.md). Preparado el [modelo semántico Power BI](docs/BI_SEMANTIC_MODEL.md), con diagrama, tablas, relaciones y matriz de filtros; [catálogo DAX](docs/BI_MEASURES.md), [validación](docs/BI_VALIDATION.md) y [guía Desktop](docs/BI_IMPLEMENTATION.md).
 
-Modelo BI implementado y ejecutado en motor local mediante TOM/ADOMD: [evidencia de 16 contrastes DAX](docs/BI_RUNTIME_VALIDATION.md) y [automatización](docs/BI_AUTOMATION.md). V14/V16 siguen parciales hasta interacción y guardar/reabrir Desktop. No hay dashboard definitivo ni ML. El cierre DE v1 y el entregable corporativo aprobado permanecen intactos. La especificación BI se versiona para implementación y validación posteriores.
+Modelo BI implementado y ejecutado en motor local mediante TOM/ADOMD: [evidencia de 16 contrastes DAX](docs/BI_RUNTIME_VALIDATION.md) y [automatización](docs/BI_AUTOMATION.md). En esa fecha, V14/V16 seguían parciales hasta interacción y guardar/reabrir Desktop; aún no existían el dashboard definitivo ni el estudio ML. Es un antecedente superado por el cierre vigente. El cierre DE v1 y el entregable corporativo aprobado permanecen intactos. La especificación BI se versiona para implementación y validación posteriores.
 
-Dashboard BI v1 generado en copia privada para revisi?n: [dise?o y evidencia](docs/BI_DASHBOARD.md). Tres p?ginas anal?ticas m?s QA; apertura y motor validados, presentaci?n e interacci?n pendientes de aceptaci?n.
+Dashboard BI v1 generado en copia privada para revisión: [diseño y evidencia](docs/BI_DASHBOARD.md). Tres páginas analíticas más QA; apertura y motor validados, presentación e interacción pendientes de aceptación.
