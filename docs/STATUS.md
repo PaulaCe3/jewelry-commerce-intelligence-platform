@@ -1,5 +1,13 @@
 # Estado del Proyecto 01
 
+## Cierre del caso Aurelia — 2026-12-29
+
+**Caso de consultoría sintética cerrado para portfolio.** Data Engineering, EDA y BI local conservan su aceptación; Data Science v2 conserva su dictamen experimental. Los dos entregables oficiales fueron autorizados para publicación en Git: [informe de consultoría (17 páginas)](portfolio/PLATHEL_Aurelia_Informe_Consultoria.pdf) y [presentación ejecutiva (12 diapositivas)](portfolio/PLATHEL_Aurelia_Presentacion_Resultados.pdf).
+
+Se verificó la igualdad SHA-256 de ambas copias con las versiones finales, apertura y contenido de los PDF. Escaneo de texto, enlaces y manifiestos de procedencia sin patrones identificados de credenciales o rutas personales; no es garantía absoluta. Suite pública unitaria: 29 aprobadas, sin fallos, errores ni omisiones. No se ejecutó la integración con datos privados ni se repitieron los experimentos o la validación Power BI.
+
+No hay implementación comercial o despliegue productivo acreditado. REES46 conserva su auditoría estructural independiente y sus bloqueos semánticos. Los demás entregables, datos y recursos privados permanecen excluidos. Cierre del caso Aurelia, sin extenderlo a REES46 ni a Power BI Service.
+
 ## Data Science Aurelia v2
 
 Evaluación sintética reservada ejecutada. El pronóstico armónico superó el criterio agregado; los perfiles no alcanzaron persistencia temporal y la logística no redujo costo 4:1. Cinco pruebas específicas aprobadas. [Resultados y reproducción](AURELIA_DS_V2.md).

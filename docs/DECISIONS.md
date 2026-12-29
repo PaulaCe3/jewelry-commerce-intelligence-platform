@@ -1,5 +1,11 @@
 # Decisiones del proyecto
 
+## 2026-12-29 — Publicación de entregables oficiales y cierre de Aurelia
+
+Decisión: publicar únicamente los dos PDF finales de consultoría autorizados por la propietaria en `docs/portfolio/`, con enlaces desde README y registro del cierre. Mantener las copias internas, editables, datos, recursos y evidencias privadas fuera de Git.
+
+Motivo: dejar un caso de portfolio consultable por dirección y futuros clientes, sin repetir etapas aceptadas ni presentar los resultados sintéticos como impacto comercial real. Alternativa descartada: incorporar toda la carpeta de entregables privados o modificar el pipeline y sus cálculos. Consecuencia: Aurelia queda cerrada como demostración sintética; la validación semántica REES46 y los requisitos de una implementación real no cambian.
+
 ## 2026-12-22 — Frontera única de origen para V16
 
 - Decisión: mantener privacidad activa y resolver el firewall de Power Query mediante una sola fuente `Folder.Contents`, con seis binarios seleccionados por nombre detrás de `srcAurelia`.

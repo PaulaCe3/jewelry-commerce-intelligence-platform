@@ -2,7 +2,7 @@
 
 **Proyecto 01 del portfolio profesional de PLATHEL.** Caso de consultoría de datos para **Aurelia Jewelry**, una empresa ficticia de joyería.
 
-## Estado vigente — 25/12/2026
+## Estado vigente — 29/12/2026
 
 Aurelia Jewelry se completó como **demostración sintética de consultoría** de PLATHEL. La información no representa la actividad de una empresa real ni avala un despliegue comercial.
 
@@ -14,6 +14,13 @@ Aurelia Jewelry se completó como **demostración sintética de consultoría** d
 | Data Science v2 | **Estudio sintético cerrado:** el pronóstico redujo el error medio en 25,5 % y 31,1 % en las dos evaluaciones base. Los perfiles no cumplieron la estabilidad temporal y el modelo de cancelación no demostró utilidad operativa a costo 4:1. [Protocolo](docs/AURELIA_DS_V2_PROTOCOL.md) · [Métodos y resultados](docs/AURELIA_DS_V2.md). No hay modelos desplegados ni validación empresarial real. |
 
 El caso integra tres niveles: datos confiables, información para decisiones y evaluación predictiva. La muestra operativa (30 pedidos; USD 920 capturados, USD 14 reembolsados y USD 906 de saldo neto capturado) y la simulación longitudinal de Data Science se mantienen separadas. Los importes son sintéticos, no ingresos contables ni beneficios. Se preserva la línea REES46 como investigación estructural independiente; sus límites semánticos no se resuelven con Aurelia.
+
+## Entregables oficiales de consultoría
+
+- [Informe de consultoría — Aurelia Jewelry (PDF, 17 páginas)](docs/portfolio/PLATHEL_Aurelia_Informe_Consultoria.pdf): alcance, resultados de ingeniería, análisis comercial, panel de gestión, evaluación predictiva, recomendaciones y anexo técnico.
+- [Presentación ejecutiva — Aurelia Jewelry (PDF, 12 diapositivas)](docs/portfolio/PLATHEL_Aurelia_Presentacion_Resultados.pdf): síntesis de resultados y decisiones para una reunión con dirección.
+
+Caso de portfolio con datos sintéticos propios de PLATHEL. La publicación de los dos PDF no incluye datos, bases, archivos de Power BI, editables ni recursos privados.
 
 ## Antecedentes de BI — registro histórico
 
